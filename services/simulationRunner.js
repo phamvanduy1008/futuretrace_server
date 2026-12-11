@@ -44,12 +44,13 @@ const prepare = (input = {}) => {
   }
   const quant = buildCareerQuant({ ...cleanData, ragData, factSheet });
   const domain = detectDomainProfile(`${decision} ${cleanData.otherFactors || ''}`, ragData);
+  const resolvedDomainName = ragData?.domainData?.name || domain?.name;
 
   const qualitativeText = ragService.formatQualitativeSnippet(ragData);
   const prompt = task.buildUserPrompt({
     input: cleanData,
     student,
-    domainName: domain?.name,
+    domainName: resolvedDomainName,
     factSheetText: knowledgeService.formatFactSheet(factSheet),
     quantText: formatQuantSnippet(quant),
     qualitativeText
@@ -61,11 +62,12 @@ const prepare = (input = {}) => {
   const sections = Object.fromEntries(task.SECTIONS.map(section => [section, task.buildSectionPrompt({
     input: cleanData,
     student,
-    domainName: domain?.name,
+    domainName: resolvedDomainName,
     slotText: slotRenderer.describeSlots(slotCtx, { scenarioType: section === 'overview' ? null : section }),
     qualitativeText,
     section,
-    hedge
+    hedge,
+    isStudyPath: slotCtx.isStudyPath
   })]));
 
   return { cleanData, ragData, factSheet, quant, student, system: task.SYSTEM_PROMPT, prompt, slotCtx, hedge, sectionSystem: task.SECTION_SYSTEM_PROMPT, sections };
@@ -143,6 +145,23 @@ const measureAiCoverage = (json) => {
 };
 
 /** Đưa JSON của tác vụ T1 về dạng normalizeSimulationResponse mong đợi (deepAnalysis lồng bên trong) */
+const stripFactCitations = (v) => {
+  if (typeof v === 'string') {
+    return v
+      .replace(/\s*\[F\d+\]/g, '')
+      .replace(/\s*\(\s*P(?:25|50|75)\s*\)/gi, '')
+      .replace(/(?::\s*)?(?:Lộ trình|Kịch bản|Mức)\s+P(?:25|50|75)\b/gi, '')
+      .replace(/\s+\bP(?:25|50|75)\b/g, '')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/[:;]\s*$/, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+  if (Array.isArray(v)) return v.map(stripFactCitations);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, stripFactCitations(x)]));
+  return v;
+};
+
 const toLegacyShape = (json) => ({
   ...json,
   scenarios: (json?.scenarios || []).map(s => ({
@@ -166,7 +185,7 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
     // Mỗi phần xong thì phát bản tạm (đã điền slot) để giao diện hiện dần như streaming
     const doneParts = {};
     const onSection = (section, gen) => {
-      doneParts[section] = slotRenderer.renderJson(gen.json || {}, prep.slotCtx, section === 'overview' ? null : section).json;
+      doneParts[section] = stripFactCitations(slotRenderer.renderJson(gen.json || {}, prep.slotCtx, section === 'overview' ? null : section).json);
       onPartial?.({
         summary: doneParts.overview?.summary || '',
         scenarios: ['Positive', 'Neutral', 'Risk'].filter(t => doneParts[t]).map(t => ({ type: t, title: doneParts[t].title || '', description: doneParts[t].description || '' }))
@@ -176,6 +195,9 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
     const aiCoverage = measureAiCoverage(out.json);
     const result = normalizeSimulationResponse(toLegacyShape(out.json), { ...prep.cleanData, ragData: prep.ragData, quant: prep.quant });
     const grounding = verifySimulation(result, { facts: prep.factSheet.facts, quant: prep.quant, input: prep.cleanData });
+    result.summary = stripFactCitations(result.summary);
+    result.timeline = stripFactCitations(result.timeline);
+    result.scenarios = stripFactCitations(result.scenarios);
     const main = out.gens[0];
     result.isEnterprise = false;
     result.facts = prep.factSheet.facts;
@@ -217,6 +239,9 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
   const aiCoverage = measureAiCoverage(gen.json);
   const result = normalizeSimulationResponse(toLegacyShape(gen.json), { ...prep.cleanData, ragData: prep.ragData, quant: prep.quant });
   const grounding = verifySimulation(result, { facts: prep.factSheet.facts, quant: prep.quant, input: prep.cleanData });
+  result.summary = stripFactCitations(result.summary);
+  result.timeline = stripFactCitations(result.timeline);
+  result.scenarios = stripFactCitations(result.scenarios);
 
   result.isEnterprise = false;
   result.facts = prep.factSheet.facts;

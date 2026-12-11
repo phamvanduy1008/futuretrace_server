@@ -46,56 +46,89 @@ const buildSlots = (prep) => {
     if (Array.isArray(f.range) && f.range.length === 2) {
       const u = UNIT_TEXT[f.unit] ?? f.unit ?? '';
       const rangeText = u === '%' ? `${vn(f.range[0])}-${vn(f.range[1])}%` : `${vn(f.range[0])}-${vn(f.range[1])} ${u}`.trim();
-      add(`${f.id}.range`, `${rangeText} [${f.id}]`, null, `khoảng P25-P75 của ${f.id}`);
-      add(`${f.id}.low`, `${withUnit(f.range[0], f.unit)} [${f.id}]`, f.range[0], `cận dưới (P25) của ${f.id}`);
-      add(`${f.id}.high`, `${withUnit(f.range[1], f.unit)} [${f.id}]`, f.range[1], `cận trên (P75) của ${f.id}`);
+      add(`${f.id}.range`, `${rangeText} [${f.id}]`, null, `khoảng phổ biến của ${f.id}`);
+      add(`${f.id}.low`, `${withUnit(f.range[0], f.unit)} [${f.id}]`, f.range[0], `mức thấp phổ biến của ${f.id}`);
+      add(`${f.id}.high`, `${withUnit(f.range[1], f.unit)} [${f.id}]`, f.range[1], `mức cao phổ biến của ${f.id}`);
     }
   }
 
   const q = prep.quant;
   const lens = q?.assumptions?.lensYears || 20;
+  const studyYears = q?.assumptions?.stageTiming?.studyYears ?? 1;
+  const isStudyPath = studyYears > 0;
+  const hasExplicitBudget = Number(prep.cleanData?.budgetPerYearMillion) > 0;
+  const userSalaryFact = (prep.factSheet?.facts || []).find(f => f.kind === 'user_salary' && typeof f.value === 'number');
+
   for (const [pct, type] of Object.entries(SCENARIO_KEY)) {
     const s = q?.scenarios?.[type];
     if (!s) continue;
-    const label = { P75: 'Tối ưu P75', P50: 'Cân bằng P50', P25: 'Thận trọng P25' }[pct];
-    add(`${pct}.start`, `${vn(s.salary?.startMonthlyMillion)} triệu/tháng`, s.salary?.startMonthlyMillion, `${label}: lương khởi điểm`);
-    add(`${pct}.year5`, `${vn(s.salary?.year5MonthlyMillion)} triệu/tháng`, s.salary?.year5MonthlyMillion, `${label}: lương sau 5 năm`);
-    if (s.roi) {
-      const roiPct = Math.round(s.roi.ratio * 100);
-      add(`${pct}.roi`, `${roiPct}%`, roiPct, `${label}: ROI ${lens} năm`);
-      add(`${pct}.payback`, s.roi.paybackYearFromNow ? `năm thứ ${s.roi.paybackYearFromNow}` : `sau hơn ${lens} năm`,
-        s.roi.paybackYearFromNow || null, `${label}: thời điểm hoàn vốn`);
-    }
-    const a = s.affordability;
-    if (a) {
-      add(`${pct}.cash`, `${vn(a.cashNeedPerYearMillion)} triệu/năm`, a.cashNeedPerYearMillion, `${label}: nhu cầu tiền mặt mỗi năm`);
-      add(`${pct}.family`, `${vn(a.familyCapacityPerYearMillion)} triệu/năm`, a.familyCapacityPerYearMillion, `${label}: khả năng chi của gia đình mỗi năm`);
-      if (!a.affordable && a.gapPerYearMillion > 0) {
-        add(`${pct}.gap`, `${vn(a.gapPerYearMillion)} triệu/năm`, a.gapPerYearMillion, `${label}: phần thiếu so với khả năng gia đình mỗi năm`);
+    const label = { P75: 'Kịch bản thuận lợi', P50: 'Kịch bản phổ biến', P25: 'Kịch bản thận trọng' }[pct];
+    add(`${pct}.start`, `${vn(s.salary?.startMonthlyMillion)} triệu/tháng`, s.salary?.startMonthlyMillion, `${label}: thu nhập giai đoạn đầu ước tính`);
+    add(`${pct}.year5`, `${vn(s.salary?.year5MonthlyMillion)} triệu/tháng`, s.salary?.year5MonthlyMillion, `${label}: thu nhập ước tính sau 5 năm`);
+    if (isStudyPath) {
+      if (s.roi) {
+        const roiPct = Math.round(s.roi.ratio * 100);
+        add(`${pct}.roi`, `${roiPct}%`, roiPct, `${label}: hiệu quả đầu tư học tập dài hạn (${lens} năm)`);
+        add(`${pct}.payback`, s.roi.paybackYearFromNow ? `năm thứ ${s.roi.paybackYearFromNow}` : `sau hơn ${lens} năm`,
+          s.roi.paybackYearFromNow || null, `${label}: thời gian ước tính thu hồi chi phí học`);
+      }
+      const a = s.affordability;
+      if (a && a.cashNeedPerYearMillion > 0) {
+        add(`${pct}.cash`, `${vn(a.cashNeedPerYearMillion)} triệu/năm`, a.cashNeedPerYearMillion, `${label}: chi phí học và sinh hoạt ước tính mỗi năm`);
+        if (hasExplicitBudget) {
+          add(`${pct}.family`, `${vn(a.familyCapacityPerYearMillion)} triệu/năm`, a.familyCapacityPerYearMillion, `${label}: ngân sách học tập người dùng nhập`);
+          if (!a.affordable && a.gapPerYearMillion > 0) {
+            add(`${pct}.gap`, `${vn(a.gapPerYearMillion)} triệu/năm`, a.gapPerYearMillion, `${label}: phần chi phí còn thiếu mỗi năm so với ngân sách đã nhập`);
+          }
+        }
       }
     }
   }
   if (typeof q?.market?.salaryGrowthPercentPerYear === 'number') {
-    add('growth', `${vn(q.market.salaryGrowthPercentPerYear)}%/năm`, q.market.salaryGrowthPercentPerYear, 'tăng lương danh nghĩa ngành mỗi năm');
-    if (Array.isArray(q.market.period)) add('period', q.market.period.join('-'), null, 'giai đoạn đo tăng lương');
+    add('growth', `${vn(q.market.salaryGrowthPercentPerYear)}%/năm`, q.market.salaryGrowthPercentPerYear, 'tốc độ tăng lương ngành mỗi năm');
+    if (Array.isArray(q.market.period)) add('period', q.market.period.join('-'), null, 'giai đoạn thống kê');
   }
   const score = prep.cleanData?.expectedScore;
   if (typeof score === 'number') add('score', `${vn(score)} điểm`, score, 'điểm thi dự kiến của người học');
 
-  // Kết luận định tính do code tính sẵn: model nhỏ (và cả teacher) từng so sánh sai hai con số
-  // (gia đình chi được 300 triệu/năm > nhu cầu 81 triệu/năm mà vẫn viết "áp lực tài chính lớn")
+  // Kết luận định tính do code tính sẵn (chỉ dựa trên dữ kiện thực, không bịa con số ngân sách hay ROI học tập cho người đã đi làm)
   const verdicts = {};
+  const financeLevel = Number(prep.cleanData?.personalFinance);
   for (const [pct, type] of Object.entries(SCENARIO_KEY)) {
     const s = q?.scenarios?.[type];
     if (!s) continue;
+    if (!isStudyPath) {
+      const startSal = s.salary?.startMonthlyMillion;
+      const y5Sal = s.salary?.year5MonthlyMillion;
+      if (userSalaryFact && typeof startSal === 'number') {
+        const cmpStart = startSal < userSalaryFact.value - 0.5
+          ? `thu nhập giai đoạn đầu ở hướng mới ({{${pct}.start}}) thấp hơn mức hiện tại ({{${userSalaryFact.id}}}), cần tính kỹ khoản dự phòng trước khi đổi việc`
+          : startSal > userSalaryFact.value + 0.5
+            ? `thu nhập giai đoạn đầu ở hướng mới ({{${pct}.start}}) có thể cao hơn mức hiện tại ({{${userSalaryFact.id}}}) nếu tận dụng tốt lợi thế sẵn có`
+            : `thu nhập giai đoạn đầu ở hướng mới ({{${pct}.start}}) tương đương mức hiện tại ({{${userSalaryFact.id}}})`;
+        const cmpY5 = typeof y5Sal === 'number' && y5Sal > userSalaryFact.value + 0.5
+          ? `sau 5 năm có tiềm năng đạt {{${pct}.year5}}`
+          : `sau 5 năm ước tính khoảng {{${pct}.year5}}`;
+        verdicts[pct] = `${cmpStart}; ${cmpY5}`;
+      }
+      continue;
+    }
     const a = s.affordability;
-    const money = a ? (a.affordable ? 'gia đình ĐỦ khả năng chi trả nhu cầu tiền mặt' : `gia đình KHÔNG ĐỦ khả năng chi trả, thiếu {{${pct}.gap}}`) : null;
+    let money = null;
+    if (a && hasExplicitBudget) {
+      money = a.affordable
+        ? 'ngân sách đã nhập đủ trang trải chi phí học và sinh hoạt ước tính'
+        : `ngân sách đã nhập chưa đủ chi phí học và sinh hoạt, thiếu khoảng {{${pct}.gap}}`;
+    } else if (Number.isFinite(financeLevel)) {
+      if (financeLevel <= 2) money = 'tài chính ở mức hạn chế, cần ưu tiên học bổng, trường công hoặc kế hoạch giảm chi phí';
+      else if (financeLevel >= 4) money = 'tài chính khá chủ động cho chi phí học tập';
+    }
     const roiPct = s.roi ? Math.round(s.roi.ratio * 100) : null;
-    const roi = roiPct === null ? null : roiPct < 0 ? 'ROI ÂM: khoản học chưa sinh lời trong 20 năm' : roiPct < 50 ? 'ROI dương nhưng thấp' : 'ROI dương, khoản học sinh lời';
-    const payback = s.roi ? (s.roi.paybackYearFromNow ? `hoàn vốn vào {{${pct}.payback}}` : `chưa hoàn vốn trong ${lens} năm`) : null;
+    const roi = roiPct === null ? null : roiPct < 0 ? 'chi phí bỏ ra lớn hơn phần thu nhập tăng thêm trong dài hạn' : roiPct < 50 ? 'hiệu quả tài chính dài hạn ở mức vừa phải' : 'hiệu quả tài chính dài hạn khả quan';
+    const payback = s.roi ? (s.roi.paybackYearFromNow ? `ước tính thu hồi chi phí học vào {{${pct}.payback}}` : `chưa thu hồi hết chi phí trong ${lens} năm`) : null;
     verdicts[pct] = [money, roi, payback].filter(Boolean).join('; ');
   }
-  return { slots, lensYears: lens, verdicts };
+  return { slots, lensYears: lens, verdicts, isStudyPath };
 };
 
 /** Khóa đầy đủ của slot (giải {{start}} thành {{P50.start}} khi đang viết kịch bản Neutral) */
@@ -134,8 +167,14 @@ const renderText = (text, { slots }, scenarioType = null) => {
     out += slot.text;
   }
   out += text.slice(last);
-  // Mã [F#] đã nằm trong slot: bỏ mã trùng model viết thêm ngay sau ("{{F2}} [F2]")
-  return { text: out.replace(/(\[F\d+\])\s*\1/g, '$1'), unknown, used };
+  // Mã [F#] đã nằm trong slot: bỏ mã trùng và cụm đơn vị lặp tự nhiên ("7,7%/năm mỗi năm", "5784 tin tuyển dụng đăng")
+  const cleaned = out
+    .replace(/(\[F\d+\])\s*\1/g, '$1')
+    .replace(/(%\/năm(?:\s*\[F\d+\])?)\s+(?:mỗi năm|\/năm)\b/gi, '$1')
+    .replace(/(triệu\/tháng(?:\s*\[F\d+\])?)\s+(?:mỗi tháng|\/tháng|1 tháng)\b/gi, '$1')
+    .replace(/(triệu\/năm(?:\s*\[F\d+\])?)\s+(?:mỗi năm|\/năm)\b/gi, '$1')
+    .replace(/(tin tuyển dụng(?:\s*\[F\d+\])?)\s+(?:đăng|tuyển dụng)\b/gi, '$1');
+  return { text: cleaned, unknown, used };
 };
 
 /** Điền slot cho mọi chuỗi trong JSON (giữ nguyên cấu trúc) */
@@ -158,18 +197,23 @@ const renderJson = (json, ctx, scenarioType = null) => {
 
 /** Bảng slot cho prompt: model thấy giá trị để lập luận nhưng phải viết tên slot */
 const describeSlots = ({ slots, verdicts }, { scenarioType = null } = {}) => {
-  const lines = ['=== [SLOT SỐ LIỆU - KHÔNG TỰ VIẾT CON SỐ; VIẾT TÊN SLOT, HỆ THỐNG TỰ ĐIỀN SỐ VÀ MÃ NGUỒN] ==='];
+  const lines = ['=== [SLOT SỐ LIỆU - KHÔNG TỰ VIẾT CON SỐ; VIẾT TÊN SLOT, HỆ THỐNG TỰ ĐIỀN SỐ] ==='];
   for (const [key, s] of slots) {
     lines.push(`{{${key}}} = ${s.text} | ${s.desc}`);
   }
   if (scenarioType) {
-    lines.push(`Trong phần này (kịch bản ${scenarioType}, ${PCT_OF[scenarioType]}) được viết gọn: ${QUANT_FIELDS.map(f => `{{${f}}}`).join(', ')} = các slot ${PCT_OF[scenarioType]} tương ứng.`);
+    const pct = PCT_OF[scenarioType];
+    const available = QUANT_FIELDS.filter(f => slots.has(`${pct}.${f}`));
+    if (available.length) {
+      lines.push(`Trong phần này (kịch bản ${scenarioType}), chỉ dùng các slot rút gọn hiện có: ${available.map(f => `{{${f}}}`).join(', ')} (ứng với ${pct}). Không gọi slot không có trong danh sách.`);
+    }
   }
-  lines.push('Slot đã gồm đơn vị (triệu/tháng, điểm, %, tin...) và mã [F#]: KHÔNG viết thêm đơn vị hay mã sau slot. Số âm đã có dấu trừ: không thêm chữ "âm".');
+  lines.push('Slot đã có sẵn đơn vị (triệu/tháng, điểm, %, tin...): KHÔNG viết thêm đơn vị hay mã [F#] sau slot. Không dùng thuật ngữ P25/P50/P75/trung vị/phân vị trong câu văn.');
   const v = verdicts || {};
+  const labelOf = { P75: 'Kịch bản thuận lợi', P50: 'Kịch bản phổ biến', P25: 'Kịch bản thận trọng' };
   const order = scenarioType ? [PCT_OF[scenarioType]] : ['P75', 'P50', 'P25'];
-  const vl = order.filter(p => v[p]).map(p => `- ${p}: ${v[p]}`);
-  if (vl.length) lines.push('KẾT LUẬN ĐÃ TÍNH SẴN (viết đúng theo kết luận này, không tự so sánh lại các con số):', ...vl);
+  const vl = order.filter(p => v[p]).map(p => `- ${labelOf[p]}: ${v[p]}`);
+  if (vl.length) lines.push('NHẬN ĐỊNH TÀI CHÍNH ĐÃ KIỂM CHỨNG (bám đúng nhận định này, không tự suy diễn thêm số tiền không có trong hồ sơ):', ...vl);
   return lines.join('\n');
 };
 

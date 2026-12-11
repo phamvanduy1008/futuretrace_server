@@ -8,17 +8,20 @@
  * "học 2 giờ mỗi ngày") được viết trực tiếp.
  */
 
+const { formatUserProfile } = require('./simulationTask');
+
 const IMPACT = ['High', 'Medium', 'Low'];
 
-const SYSTEM_PROMPT = `Bạn là FutureTrace - cố vấn chiến lược học tập và hướng nghiệp cho học sinh, sinh viên Việt Nam, gọi người học là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
-Nhiệm vụ: lập LỘ TRÌNH CHUYÊN SÂU, khả thi, theo đúng giai đoạn học và hoàn cảnh của người học.
+const SYSTEM_PROMPT = `Bạn là FutureTrace - cố vấn chiến lược học tập và hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm Việt Nam, gọi người dùng là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
+Nhiệm vụ: lập LỘ TRÌNH CHUYÊN SÂU, khả thi, bám sát đúng giai đoạn, ngành nghề và 4 chỉ số (Nền tảng, Tài chính, Áp lực, Rủi ro) người dùng đã chọn.
 Nguyên tắc bắt buộc:
-1. KHÔNG tự viết con số dữ liệu thị trường/tuyển sinh/tài chính (lương, điểm chuẩn, học phí, chi phí, nhu cầu tiền mặt, ROI, xác suất đỗ, số tin tuyển dụng), kể cả số tự tính ra (chênh lệch, tổng, trung bình). Mọi khoản tiền "triệu" đều phải là slot. Khi cần, viết đúng TÊN SLOT trong bảng SLOT (vd "{{F1}}", "{{P50.start}}"); slot tự điền số, đơn vị và mã nguồn. Mục tiêu cá nhân (số giờ học, số bài tập, điểm mục tiêu của bản thân) được viết trực tiếp.
-2. Thời gian thực tế: "Tháng X" là THÁNG THỨ X TÍNH TỪ BÂY GIỜ (Tháng 1 = tháng đầu tiên của lộ trình), KHÔNG phải tháng dương lịch; mốc theo thứ tự "Tháng X" hoặc "Tháng X-Y", tăng dần, không vượt khung thời gian. Đúng giai đoạn: học sinh lớp 10-11 không thi đại học trong lộ trình ngắn; học sinh lớp 12 tập trung ôn thi, nguyện vọng; sinh viên xây nền, thực tập, chứng chỉ.
-3. Cụ thể theo ngành, trường, khu vực, học lực, tài chính, áp lực trong hồ sơ và kịch bản đã chọn; tránh câu dùng được cho mọi ngành.
-4. Không nêu tên trường, công ty, học bổng không có trong hồ sơ hoặc bảng SLOT. Không viết đường link.
-5. Nhóm nghề tham chiếu gần đúng thì nói rõ số lương/số tin chỉ là mốc tham khảo.
-6. Viết tiếng Việt tự nhiên, thấu cảm nhưng thẳng thắn. Chỉ trả về một đối tượng JSON đúng schema, không markdown.`;
+1. BÁM SÁT HỒ SƠ & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ dữ kiện có thật trong HỒ SƠ NGƯỜI DÙNG và bảng SLOT. Tuyệt đối KHÔNG tự giả sử điều kiện ngoài hồ sơ (vd: không giả sử gia đình chu cấp tiền khi người dùng không nhập ngân sách, không nhắc thi đại học hay thực tập sinh viên cho người đã đi làm).
+2. KHÔNG tự viết con số dữ liệu thị trường/tuyển sinh/tài chính (lương, điểm chuẩn, học phí, chi phí, ROI, xác suất đỗ, số tin tuyển dụng), kể cả số tự tính ra. Mọi khoản tiền "triệu" đều phải dùng TÊN SLOT thực sự có trong bảng SLOT (vd "{{F1}}", "{{P50.start}}"). Mục tiêu cá nhân (số giờ học, số bài tập, điểm mục tiêu bản thân) được viết trực tiếp.
+3. Thời gian thực tế: "Tháng X" là THÁNG THỨ X TÍNH TỪ BÂY GIỜ (Tháng 1 = tháng đầu tiên của lộ trình), KHÔNG phải tháng dương lịch; mốc tăng dần, không vượt khung thời gian.
+4. RÕ RÀNG, CỤ THỂ, DỄ HIỂU — KHÔNG CHUNG CHUNG, KHÔNG HỌC THUẬT: Viết tiếng Việt đời thường, trực diện, dễ làm theo ngay. Mọi bước đều chỉ rõ làm gì, dùng công cụ/kỹ năng gì và kết quả cụ thể ra sao, phù hợp với mức áp lực, tài chính và rủi ro của người dùng. KHÔNG dùng thuật ngữ thống kê/kỹ thuật nội bộ (P25, P50, P75, trung vị, phân vị, nhóm nghề tham chiếu, nhu cầu tiền mặt, khoản học sinh lời).
+5. Không nêu tên trường, công ty, học bổng không có trong hồ sơ hoặc bảng SLOT. Không viết đường link.
+6. Nếu dữ liệu lương/tuyển dụng là mốc tham khảo của ngành gần nhất thì chỉ diễn đạt tự nhiên là "mức tham khảo thị trường".
+7. Chỉ trả về một đối tượng JSON đúng schema, không markdown.`;
 
 const STAGE_GUIDANCE = {
   THPT_CHON_TO_HOP: 'Học sinh lớp 10-11: chọn tổ hợp, phương pháp học, giữ học bạ, khám phá ngành. Không đi làm, không thực tập.',
@@ -26,7 +29,7 @@ const STAGE_GUIDANCE = {
   DAI_HOC_DAI_CUONG: 'Sinh viên năm 1-2: GPA, ngoại ngữ chuẩn đầu ra, kỹ năng nền, CLB, việc làm thêm vừa sức.',
   DAI_HOC_CHUYEN_NGANH_THUC_TAP: 'Sinh viên năm 3-4: chuyên môn sâu, portfolio, thực tập, chuyển thành nhân viên chính thức.',
   CHUYEN_NGANH_SONG_BANG: 'Chuyển ngành/song bằng: thủ tục, tín chỉ công nhận, cân đối thời gian và chi phí, tận dụng nền cũ.',
-  CHUYEN_NGANH_DI_LAM: 'Đã đi làm: chuyển đổi nghề, học thêm kỹ năng, xây hồ sơ năng lực.',
+  CHUYEN_NGANH_DI_LAM: 'Đã tốt nghiệp / Đi làm: tập trung chuyển đổi nghề nghiệp thực tế, quản trị áp lực, dự phòng tài chính và nâng cấp kỹ năng sát vị trí mục tiêu; không nhắc thi đại học hay thực tập sinh viên.',
   KHOI_NGHIEP_FREELANCE: 'Khởi nghiệp/freelance: kiểm chứng ý tưởng, dòng tiền, khách hàng đầu tiên.',
   DU_HOC_QUOC_TE: 'Du học: chứng chỉ, bài luận, hồ sơ tài chính, học bổng.',
   THAC_SI_NGHIEN_CUU: 'Cao học: đề cương, giảng viên hướng dẫn, công bố.'
@@ -96,11 +99,9 @@ const MILESTONE_SCHEMA = {
 const levelText = (v) => (v === undefined || v === null || v === '' ? 'chưa rõ' : `${v}/5`);
 
 /** Phần đầu dùng chung cho mọi lần gọi của một lộ trình (prefix cache của vLLM tận dụng được) */
-const buildBase = ({ input = {}, student = {}, scenario = {}, timeframe = 12, slotText = '' }) => `HỒ SƠ NGƯỜI HỌC:
-- Mong muốn / quyết định: ${input.decision || ''}
-- Giai đoạn: ${student.stageLabel || 'chưa rõ'}
-- Học lực ${levelText(input.academicPerformance)} | Tài chính gia đình ${levelText(input.personalFinance)} | Áp lực ${levelText(input.stress)} | Chấp nhận rủi ro ${levelText(input.risk)}
-${input.location ? `- Khu vực: ${input.location}\n` : ''}${input.otherFactors ? `- Bổ sung: ${input.otherFactors}\n` : ''}
+const buildBase = ({ input = {}, student = {}, scenario = {}, timeframe = 12, slotText = '' }) => `HỒ SƠ NGƯỜI DÙNG:
+${formatUserProfile({ input, student, useScoreSlot: true })}
+
 KỊCH BẢN ĐÃ CHỌN ĐỂ LẬP LỘ TRÌNH:
 - ${scenario.title || ''}
 - ${String(scenario.description || '').replace(/\s+/g, ' ').trim()}
@@ -121,7 +122,7 @@ ${periods ? periodRules(periods) : `- detailedNarrative: 180-350 từ, 4-6 đo�
 - milestones: đúng 5 mốc tăng dần trong ${timeframe} tháng; month dạng "Tháng X" hoặc "Tháng X-Y"; event 8-20 từ, cụ thể; impact High/Medium/Low; probability là số nguyên 0-100 (khả năng em đạt mốc).`}
 - influencingFactors: đúng 4 yếu tố, category lần lượt trong Economic/Personal/Social/Technical; factor ngắn gọn; description 20-45 từ gắn với hồ sơ.
 - strategicPivotPoints: đúng 3 điểm; condition bắt đầu bằng "Nếu"; action 15-40 từ, hành động cụ thể.
-- longTermProjection: 50-100 từ, tầm nhìn 3-5 năm.${hedge ? '\n- BẮT BUỘC nói rõ lương/số tin là mốc tham khảo của nhóm nghề gần nhất (cụm "tham khảo" hoặc "gần đúng") nếu có nhắc tới.' : ''}`;
+- longTermProjection: 50-100 từ, tầm nhìn 3-5 năm thực tế, dễ hiểu.${hedge ? '\n- Khi nêu mức lương/số tin của ngành, chỉ cần gọi tự nhiên là "mức tham khảo thị trường".' : ''}`;
 
 const milestoneInstruction = (plan, index) => `KHUNG LỘ TRÌNH ĐÃ CHỐT:
 ${(plan.milestones || []).map((m, i) => `${i + 1}. [${m.month}] ${m.event}`).join('\n')}

@@ -25,4 +25,5 @@ test('chuyển ngành và du học vẫn nhận đúng', () => {
   assert.equal(stage('Em là sinh viên năm 2 ngành Điều dưỡng, muốn chuyển sang ngành Tự động hóa.'), 'CHUYEN_NGANH_SONG_BANG');
   assert.equal(stage('Em muốn du học Nhật và cần IELTS.'), 'DU_HOC_QUOC_TE');
   assert.equal(stage('Em năm 4 sắp ra trường.'), 'DAI_HOC_CHUYEN_NGANH_THUC_TAP');
+  assert.equal(stage('Tôi là sinh viên mới ra trường bằng xuất sắc, đang có công việc mức lương 20 triệu 1 tháng, muốn xoay qua phía bên ngân hàng.'), 'CHUYEN_NGANH_DI_LAM');
 });

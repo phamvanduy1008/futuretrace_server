@@ -16,6 +16,7 @@ const { verifyDataText: verifyText, collectAllowed } = require('./groundingServi
 const simulationRunner = require('./simulationRunner');
 const { normalizePremiumAnalysisResponse } = require('./geminiService');
 const premiumTimeline = require('./premiumTimeline');
+const { formatUserProfile } = require('./prompts/simulationTask');
 
 const IMPACT = ['High', 'Medium', 'Low'];
 const STEP_SCHEMA = {
@@ -68,13 +69,7 @@ const buildContext = (context = {}) => {
   return { prep, slotText: slotRenderer.describeSlots(prep.slotCtx) };
 };
 
-const profileLines = (context = {}, student = {}) => [
-  `- Mong muốn / quyết định: ${context.decision || ''}`,
-  `- Giai đoạn: ${student.stageLabel || 'chưa rõ'}`,
-  `- Học lực ${context.academicPerformance ?? '?'}/5 | Tài chính gia đình ${context.personalFinance ?? '?'}/5 | Áp lực ${context.stress ?? '?'}/5 | Chấp nhận rủi ro ${context.risk ?? '?'}/5`,
-  context.location ? `- Khu vực: ${context.location}` : null,
-  context.otherFactors ? `- Bổ sung: ${context.otherFactors}` : null
-].filter(Boolean).join('\n');
+const profileLines = (context = {}, student = {}) => formatUserProfile({ input: context, student, useScoreSlot: true });
 
 /** Điền slot rồi kiểm số: câu chứa số không căn cứ bị bỏ (cùng chuẩn với mô phỏng) */
 const renderAndVerify = (json, prep) => {
@@ -89,7 +84,15 @@ const renderAndVerify = (json, prep) => {
       stats.claims += out.claims;
       stats.grounded += out.grounded;
       stats.removed.push(...out.removed);
-      return out.text;
+      return out.text
+        .replace(/\s*\[F\d+\]/g, '')
+        .replace(/\s*\(\s*P(?:25|50|75)\s*\)/gi, '')
+        .replace(/(?::\s*)?(?:Lộ trình|Kịch bản|Mức)\s+P(?:25|50|75)\b/gi, '')
+        .replace(/\s+\bP(?:25|50|75)\b/g, '')
+        .replace(/\s+([,.;:!?])/g, '$1')
+        .replace(/[:;]\s*$/, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
     }
     if (Array.isArray(v)) return v.map(x => walk(x, key)).filter(x => x !== '');
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, k)]));
@@ -118,14 +121,15 @@ const toSteps = (details = [], milestoneIndex, completed) => (Array.isArray(deta
 }));
 
 // ---------------------------------------------------------------- pivot (Gemini)
-const PIVOT_SYSTEM = `Bạn là FutureTrace - cố vấn hướng nghiệp cho học sinh, sinh viên Việt Nam, gọi người học là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
-Nhiệm vụ: ĐIỀU CHỈNH lộ trình khi người học gặp biến cố hoặc khó khăn. Các mốc đã hoàn thành được giữ nguyên bởi hệ thống, em chỉ viết lại phần còn lại.
+const PIVOT_SYSTEM = `Bạn là FutureTrace - cố vấn hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm Việt Nam, gọi người dùng là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
+Nhiệm vụ: ĐIỀU CHỈNH lộ trình khi người dùng gặp biến cố hoặc khó khăn. Các mốc đã hoàn thành được giữ nguyên bởi hệ thống, em chỉ viết lại phần còn lại.
 Nguyên tắc bắt buộc:
-1. KHÔNG tự viết con số dữ liệu (lương, điểm, phần trăm, tiền, số tin). Khi cần số, viết đúng TÊN SLOT trong bảng SLOT (vd "{{F1}}", "{{P50.start}}"); slot tự điền số, đơn vị và mã nguồn. Xác suất (probability) của mốc là số nguyên 0-100 trong trường riêng, không phải dữ liệu thị trường.
-2. Xử lý TRỰC TIẾP khó khăn mới nhất, có tính nối tiếp với các phản hồi trước; không mâu thuẫn với các mốc đã hoàn thành.
-3. Mốc mới bắt đầu SAU mốc đã hoàn thành cuối cùng và nằm trong khung thời gian; cụ thể, khả thi với giai đoạn học và tài chính của người học.
-4. Không nêu tên trường, công ty, học bổng không có trong hồ sơ hoặc bảng SLOT. Không viết đường link.
-5. Viết tiếng Việt tự nhiên, thấu cảm nhưng thẳng thắn. Chỉ trả về JSON đúng schema.`;
+1. BÁM SÁT HỒ SƠ & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng dữ kiện trong HỒ SƠ NGƯỜI DÙNG, biến cố mới nhất và bảng SLOT. Không tự bịa số tiền chu cấp hay hoàn cảnh ngoài hồ sơ.
+2. KHÔNG tự viết con số dữ liệu (lương, điểm, phần trăm, tiền, số tin). Khi cần số, viết đúng TÊN SLOT có trong bảng SLOT (vd "{{F1}}", "{{P50.start}}"). Xác suất (probability) của mốc là số nguyên 0-100 trong trường riêng.
+3. Xử lý TRỰC TIẾP khó khăn mới nhất, có tính nối tiếp với các phản hồi trước; không mâu thuẫn với các mốc đã hoàn thành.
+4. Mốc mới bắt đầu SAU mốc đã hoàn thành cuối cùng và nằm trong khung thời gian; cụ thể, khả thi với giai đoạn, mức tài chính, áp lực và rủi ro của người dùng.
+5. Không nêu tên trường, công ty, học bổng không có trong hồ sơ hoặc bảng SLOT. Không viết đường link.
+6. Viết tiếng Việt đời thường, dễ hiểu, trực diện — tránh câu chung chung và không dùng thuật ngữ kỹ thuật nội bộ (P25, P50, P75, trung vị, phân vị). Chỉ trả về JSON đúng schema.`;
 
 const milestoneLine = (m, i) => `${i + 1}. [${m?.month || '?'}] ${m?.event || ''}`;
 
@@ -258,9 +262,9 @@ const STEP_DETAIL_SCHEMA = {
 
 const expandStep = async ({ scenarioTitle, milestoneEvent, stepTitle, stepDescription, context = {} }) => {
   const { prep, slotText } = buildContext(context);
-  const system = `Bạn là chuyên gia tư vấn học tập và hướng nghiệp cho học sinh, sinh viên Việt Nam, gọi người học là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
-Nhiệm vụ: viết hướng dẫn thực thi CHI TIẾT cho một bước trong lộ trình.
-Nguyên tắc: hành động cụ thể (làm gì, làm thế nào, dùng nền tảng/công cụ nào); chỉ nêu TÊN nền tảng, công cụ phổ biến có thật (vd Coursera, Khan Academy, VS Code, Canva), KHÔNG tự tạo đường link, tên khóa học hay tên chứng chỉ không chắc có thật. Không tự viết con số dữ liệu thị trường (lương, điểm chuẩn...): nếu cần, dùng tên slot trong bảng SLOT. Tiếng Việt, chỉ trả về JSON.`;
+  const system = `Bạn là chuyên gia tư vấn học tập và hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm Việt Nam, gọi người dùng là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
+Nhiệm vụ: viết hướng dẫn thực thi CHI TIẾT, DỄ LÀM THEO cho một bước trong lộ trình.
+Nguyên tắc: bám sát đúng hoàn cảnh và 4 chỉ số (Nền tảng, Tài chính, Áp lực, Rủi ro) trong hồ sơ, không tự giả sử hoàn cảnh bên ngoài; hành động cụ thể (làm gì, làm thế nào, dùng nền tảng/công cụ phổ biến có thật nào như Coursera, Khan Academy, VS Code, Canva), KHÔNG tự tạo đường link hay tên chứng chỉ không chắc có thật; KHÔNG dùng thuật ngữ học thuật khó hiểu (P25, P50, P75, trung vị, phân vị). Không tự viết con số dữ liệu thị trường: nếu cần, dùng tên slot có trong bảng SLOT. Tiếng Việt dễ hiểu, chỉ trả về JSON.`;
   const prompt = `HỒ SƠ NGƯỜI HỌC:
 ${profileLines(context, prep.student)}
 
