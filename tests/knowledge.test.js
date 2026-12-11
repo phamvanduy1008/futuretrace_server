@@ -26,6 +26,10 @@ test('"y khoa ở Huế" không khớp nhầm sang ĐH Khoa học Huế', () => 
 test('chuyển ngành: lấy ngành đích', () => {
   const r = resolve('Sinh viên năm 2 ngành Marketing ở TP.HCM muốn chuyển sang Logistics');
   assert.equal(r.majorCode, '7510605');
+  const r2 = resolve('Tôi là sinh viên mới ra trường của trường đại học kinh tế đà nẵng chuyên ngành marketing, đang có định hướng xoay qua phía bên ngân hàng');
+  assert.equal(r2.majorCode, '7340201');
+  const sheet = knowledge.buildFactSheet({ stage: 'CHUYEN_NGANH_DI_LAM', decisionText: 'Tôi là sinh viên mới ra trường của trường đại học kinh tế đà nẵng chuyên ngành marketing, đang có định hướng xoay qua phía bên ngân hàng' });
+  assert.ok(!sheet.facts.some(f => f.kind === 'cutoff'), 'sinh viên đã ra trường không đưa điểm chuẩn THPT vào Fact Sheet');
 });
 
 test('viết tắt và tên trường không đầy đủ', () => {

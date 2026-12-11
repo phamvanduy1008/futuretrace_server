@@ -911,6 +911,9 @@ const extractHolisticStudentContext = (data = {}) => {
   } else if (/(song bang|song nganh|chuyen nganh 2|chuyen sang nganh|muon chuyen nganh|doi nganh|hoc them bang|van bang 2)/i.test(norm)) {
     stage = 'CHUYEN_NGANH_SONG_BANG';
     stageLabel = 'Người học Song bằng / Chuyển hướng chuyên ngành';
+  } else if (/(moi ra truong|da ra truong|vua ra truong|da tot nghiep|vua tot nghiep|tot nghiep[\s\w]{0,30}bang|co duoc cong viec|dang lam viec|dang di lam|da di lam|muc luong \d+|luong \d+\s*(trieu|tr)|chuyen nghe|career change|nhay viec|doi viec)/i.test(norm) && !/\b(sap ra truong|chua ra truong|khi ra truong|sau khi ra truong|so ra truong|nam [1234]|nam nhat|nam hai|nam ba|nam tu|nam cuoi)\b/i.test(norm)) {
+    stage = 'CHUYEN_NGANH_DI_LAM';
+    stageLabel = 'Đã tốt nghiệp / Đi làm & Chuyển đổi nghề nghiệp';
   } else if (/(nam 3|nam 4|nam cuoi|thuc tap|khoa luan|do an tot nghiep|ra truong)/i.test(norm) && !/\bnam (1|2|nhat|hai)\b/i.test(norm)) {
     stage = 'DAI_HOC_CHUYEN_NGANH_THUC_TAP';
     stageLabel = 'Sinh viên Chuyên ngành & Năm cuối (Thực tập, Đồ án & Chuẩn bị việc làm)';
@@ -1639,7 +1642,7 @@ const normalizeSimulationResponse = (data, userContext = {}) => {
   const rawTimeline = data.timeline || data.lo_trinh || {};
   const cleanTimelineItem = (raw, fallback) => {
     const s = stringifyTimelineItem(raw, fallback);
-    if (!s || s.trim().length < 15 || s.includes('Bắt đầu hành trình') || s.includes('Giai đoạn')) {
+    if (!s || s.trim().length < 15 || s.includes('Bắt đầu hành trình') || /^Giai đoạn\s*\d*\s*:?\s*$/i.test(s.trim())) {
       return fallback;
     }
     return s.trim();

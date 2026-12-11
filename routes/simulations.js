@@ -113,6 +113,7 @@ const persistSimulationResult = async ({ userId, simulation, aiResult, folderNam
       probability: s.probability,
       expected_salary: s.expectedSalary,
       quant: s.quant,
+      market_fit: s.marketFit,
       deep_analysis: s.deepAnalysis
     }).save();
     savedScenarios.push({
@@ -125,6 +126,7 @@ const persistSimulationResult = async ({ userId, simulation, aiResult, folderNam
       probability: scenario.probability,
       expectedSalary: s.expectedSalary,
       quant: scenario.quant,
+      marketFit: scenario.market_fit || s.marketFit,
       type: scenario.scenario_type,
       deepAnalysis: scenario.deep_analysis
     });
@@ -515,10 +517,25 @@ router.delete('/:id/save', auth, async (req, res) => {
   }
 });
 
-// GET /api/simulations/:id - Get single simulation with scenarios
+// GET /api/simulations/:id - Get single simulation with scenarios (or by scenario ID / type)
 router.get('/:id', auth, async (req, res) => {
   try {
-    const simulation = await Simulation.findOne({ _id: req.params.id, user_id: req.user.userId });
+    const rawId = String(req.params.id || '').trim();
+    const mongoose = require('mongoose');
+    let simulation = null;
+
+    if (mongoose.Types.ObjectId.isValid(rawId)) {
+      simulation = await Simulation.findOne({ _id: rawId, user_id: req.user.userId });
+      if (!simulation) {
+        const sc = await SimulationScenario.findById(rawId);
+        if (sc) {
+          simulation = await Simulation.findOne({ _id: sc.simulation_id, user_id: req.user.userId });
+        }
+      }
+    } else if (['positive', 'neutral', 'risk'].includes(rawId.toLowerCase())) {
+      simulation = await Simulation.findOne({ user_id: req.user.userId, status: 'completed' }).sort({ created_at: -1 });
+    }
+
     if (!simulation) {
       return res.status(404).json({ message: 'Không tìm thấy mô phỏng.' });
     }
@@ -544,6 +561,7 @@ router.get('/:id', auth, async (req, res) => {
         roi: s.roi,
         type: s.scenario_type,
         deepAnalysis: s.deep_analysis,
+        marketFit: s.market_fit,
         quant: s.quant,
         probability: s.probability
       }))

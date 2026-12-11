@@ -41,6 +41,7 @@ const collectAllowed = ({ facts = [], quant = null, input = {} }) => {
   }
   push(input.expectedScore);
   push(input.budgetPerYearMillion);
+  for (const m of `${input.decision || ''} ${input.otherFactors || ''}`.matchAll(CLAIM_RE)) push(toNumber(m[1]));
   return allowed;
 };
 

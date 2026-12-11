@@ -51,4 +51,23 @@ test('prompt 4 phần dùng bảng slot, không lộ số trong yêu cầu viế
   assert.deepEqual(Object.keys(prep.sections), ['overview', 'Positive', 'Neutral', 'Risk']);
   assert.ok(prep.sections.Risk.includes('{{start}}'));
   assert.ok(prep.sections.overview.includes('=== [SLOT SỐ LIỆU'));
+  assert.ok(!prep.slotCtx.slots.has('P50.family'), 'không nhập budgetPerYearMillion thì không tự bịa slot số tiền gia đình');
+  assert.ok(prep.sections.overview.includes('Tài chính hạn chế'), 'phải phản ánh ràng buộc tài chính 2/5 vào prompt');
+});
+
+test('người đã đi làm chuyển nghề không bị gán giả định ROI học tập, ngân sách gia đình hay sinh viên ở ghép', () => {
+  const workPrep = runner.prepare({
+    decision: 'Tôi là sinh viên mới ra trường của trường đại học kinh tế đà nẵng chuyên ngành marketing, với tấm bằng xuất sắc và có được công việc với mức lương 20 triệu 1 tháng nhưng tôi đang bị quá tải và áp lực. Tôi đang có định hướng xoay qua phía bên ngân hàng',
+    academicPerformance: 5, personalFinance: 3, stress: 5, risk: 2
+  });
+  assert.equal(workPrep.slotCtx.isStudyPath, false);
+  assert.ok(!workPrep.slotCtx.slots.has('P50.roi'));
+  assert.ok(!workPrep.slotCtx.slots.has('P50.payback'));
+  assert.ok(!workPrep.slotCtx.slots.has('P50.family'));
+  assert.ok(!workPrep.slotCtx.slots.has('P50.cash'));
+  assert.ok(!workPrep.factSheet.facts.some(f => f.kind === 'living_cost'));
+  assert.ok(workPrep.factSheet.facts.some(f => f.kind === 'user_salary' && f.value === 20));
+  assert.ok(workPrep.sections.overview.includes('Đang chịu áp lực cao/quá tải'));
+  assert.ok(workPrep.sections.overview.includes('Ưu tiên an toàn'));
+  assert.ok(!workPrep.sections.Risk.includes('trễ 1 năm học'));
 });

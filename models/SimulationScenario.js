@@ -18,6 +18,10 @@ const simulationScenarioSchema = new mongoose.Schema({
   risks: [String],
   // Bằng chứng định lượng từ FT-Salary + Career ROI Engine (giả định, phân vị lương, ROI)
   quant: { type: mongoose.Schema.Types.Mixed },
+  market_fit: {
+    score: Number,
+    analysis: String
+  },
   deep_analysis: {
     swot: [{
       label: String,

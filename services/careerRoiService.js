@@ -123,7 +123,7 @@ const computeCareerQuant = (p = {}) => {
 
   const results = {};
   for (const [type, cfg] of Object.entries(SCENARIOS)) {
-    const studyYears = timing.studyYears + cfg.extraYears;
+    const studyYears = timing.studyYears > 0 ? timing.studyYears + cfg.extraYears : 0;
     const workStart = timing.preYears + studyYears;
     let pvCost = 0;
     let pvBenefit = 0;
@@ -148,6 +148,7 @@ const computeCareerQuant = (p = {}) => {
         const exp = t - workStart + 0.5;
         const pos = exp >= cfg.promoteAtExp ? 2 : 1;
         const employed = t === workStart ? 1 - cfg.searchMonths / 12 : 1;
+        if (studyYears === 0 && t === workStart) pvCost += (tuition * 2 + cfAnnual * (1 + cfg.searchMonths / 12)) * df;
         const degreeAnnual = salaryAt(exp, pos)[cfg.quantile] * 12 * growth * employed;
         const gain = degreeAnnual - cfAnnual;
         if (gain >= 0) pvBenefit += gain * df; else pvCost += -gain * df;
@@ -166,7 +167,7 @@ const computeCareerQuant = (p = {}) => {
     const capacity = p.budgetPerYearMillion > 0
       ? p.budgetPerYearMillion
       : ASSUMPTIONS.familyCapacityPerYearMillion[clamp(Math.round(p.personalFinance ?? 3), 1, 5)];
-    const cashNeedPerYear = studyYears > 0 ? cashNeed / studyYears : 0;
+    const cashNeedPerYear = studyYears > 0 ? cashNeed / studyYears : (15 + living * cfg.searchMonths);
 
     const salaryBand = (exp) => {
       const s = salaryAt(exp, exp >= cfg.promoteAtExp ? 2 : 1);

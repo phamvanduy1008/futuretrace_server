@@ -156,7 +156,7 @@ class KnowledgeService {
       if (pos >= 0) matches.push({ phrase: name, code, pos });
     }
     // "chuyển sang / đổi sang X": ngành đích là cụm xuất hiện sau cùng; ngược lại lấy cụm dài nhất
-    const switching = /\b(chuyen sang|doi sang|sang nganh|chuyen nganh sang)\b/.test(norm);
+    const switching = /\b(chuyen sang|doi sang|sang nganh|chuyen nganh sang|xoay qua|xoay sang|chuyen qua|chuyen huong|re huong|dinh huong qua|nhay sang|qua nganh|qua phia|sang phia|qua ben|sang ben)\b/.test(norm);
     // Cụm đứng ngay sau chữ "ngành" là ngành người dùng muốn học; ưu tiên hơn cụm trong câu băn khoăn
     // (vd. "Nhà em kinh tế không dư dả" không được kéo sang ngành Kinh tế)
     const afterNganh = new Set([...norm.matchAll(/ nganh /g)].map(m => m.index + 7));
@@ -284,7 +284,11 @@ class KnowledgeService {
     const school = resolved.school || (program && this.schoolById.get(program.school_id));
     const occupation = program?.occupation || resolved.occupation || null;
 
-    if (program) {
+    const stageCtx = String(ctx.stage || '');
+    const hasExpectedScore = Number.isFinite(Number(ctx.expectedScore)) && ctx.expectedScore !== undefined && ctx.expectedScore !== null && ctx.expectedScore !== '';
+    const needsAdmissionCutoff = !stageCtx || /^THPT/.test(stageCtx) || hasExpectedScore || /\b(diem chuan|xet tuyen|thi lai|nguyen vong|thi dai hoc)\b/i.test(normText(ctx.decisionText || ''));
+    const needsTuition = !/^(CHUYEN_NGANH_DI_LAM|KHOI_NGHIEP)/.test(stageCtx);
+    if (program && needsAdmissionCutoff) {
       add(`Điểm chuẩn ${program.year} ngành ${program.major_name} - ${school?.name} (phương thức ${program.method}, tổ hợp ${program.subject_groups.join(', ') || 'n/a'})`,
         program.cutoff, `điểm/${program.scale}`, { year: program.year, source: this.source(program.source_id), kind: 'cutoff' });
       if (program.is_floor_score) {
@@ -301,11 +305,13 @@ class KnowledgeService {
           admit.mu, 'điểm/30', { range: [Math.round((admit.mu - admit.sigma) * 100) / 100, Math.round((admit.mu + admit.sigma) * 100) / 100], source: modelSource, kind: 'cutoff_forecast' });
         add(`Xác suất trúng tuyển ước tính với điểm dự kiến ${admit.score}`, admit.probability, '%', { source: modelSource, kind: 'admission_probability', calibrated: admit.calibrated });
       }
-      if (program.tuition_vnd) {
+    }
+    if (program) {
+      if (program.tuition_vnd && needsTuition) {
         add(`Học phí ngành ${program.major_name} - ${school?.name} (chưa rõ theo năm hay học kỳ)`,
           Math.round(program.tuition_vnd / 1e5) / 10, 'triệu VNĐ', { source: this.source(program.source_id), kind: 'tuition' });
       }
-    } else {
+    } else if (needsAdmissionCutoff) {
       const stats = this.cutoffStatsForMajor(resolved.majorCode, ctx.regionKey);
       if (stats) {
         add(`Điểm chuẩn ${stats.year} ngành ${stats.majorName} tại ${stats.scope} (trung vị của ${stats.n} chương trình, không tính mức sàn)`,
@@ -342,7 +348,7 @@ class KnowledgeService {
         { source: { publisher: 'FutureTrace (ghi chú phương pháp)', tier: 'note' }, kind: 'note' });
     }
 
-    const living = this.livingCostForRegion(ctx.regionKey);
+    const living = needsTuition ? this.livingCostForRegion(ctx.regionKey) : null;
     if (living) {
       add(`Ngân sách sinh hoạt sinh viên ước tính tại ${living.city} (ở ghép)`, living.student_budget_million_per_month, 'triệu/tháng',
         { source: this.source(living.source_id), kind: 'living_cost' });
@@ -351,14 +357,20 @@ class KnowledgeService {
     // Số liệu theo giai đoạn (D7): sinh viên cần dữ liệu đi làm thêm / thực tập / thị trường lao động trẻ;
     // học sinh phân vân "đi học hay đi làm sớm" cần thu nhập bình quân và lương tối thiểu để so sánh
     const stage = String(ctx.stage || '');
-    const isStudent = /^(DAI_HOC|CHUYEN_NGANH|KHOI_NGHIEP)/.test(stage);
+    const isStudent = /^(DAI_HOC|CHUYEN_NGANH_SONG_BANG)/.test(stage);
+    const isWorking = /^(CHUYEN_NGANH_DI_LAM|KHOI_NGHIEP)/.test(stage);
     const weighsWorking = /đi làm|làm thêm|kiếm tiền|bỏ học/i.test(ctx.decisionText || '');
     const official = this.officialFacts?.facts || {};
     const addOfficial = (key, kind) => {
       const o = official[key];
       if (o) add(o.label, o.value, o.unit, { range: o.range, year: o.year, source: o.source, kind });
     };
-    if (isStudent && this.studentJobs?.categories) {
+    if (isWorking) {
+      const salMatch = String(ctx.decisionText || '').match(/(?<!mong muốn\s)(?:mức lương|lương hiện tại|đang hưởng lương|thu nhập hiện tại|lương|thu nhập)\s*(?:hiện tại\s*)?(?:khoảng\s*|tầm\s*|đạt\s*|là\s*)?(\d+(?:[.,]\d+)?)\s*(?:triệu|tr)(?:\s*\/\s*tháng|\s*1\s*tháng|\s*một\s*tháng|\s*mỗi\s*tháng)?\b/i);
+      if (salMatch && Number(salMatch[1].replace(',', '.')) > 0) {
+        add('Thu nhập hiện tại người dùng đang có', Number(salMatch[1].replace(',', '.')), 'triệu/tháng', { source: { publisher: 'Hồ sơ người dùng cung cấp', tier: 'user' }, kind: 'user_salary' });
+      }
+    } else if (isStudent && this.studentJobs?.categories) {
       const region = { reg_hn: 'hanoi', reg_hcm: 'hcm', reg_dn: 'danang' }[ctx.regionKey];
       const jobSrc = { publisher: this.studentJobs.source?.publisher, tier: this.studentJobs.source?.tier, years: this.studentJobs.source?.years };
       const where = { hanoi: ' tại Hà Nội', hcm: ' tại TP.HCM', danang: ' tại Đà Nẵng' };
@@ -380,7 +392,7 @@ class KnowledgeService {
 
     return {
       facts,
-      program: program ? this.describeProgram(program) : null,
+      program: program && needsTuition ? this.describeProgram(program) : null,
       school: school ? { id: school.id, name: school.name, province: school.province } : null,
       occupation
     };
