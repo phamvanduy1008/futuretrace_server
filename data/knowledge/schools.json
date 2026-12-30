@@ -1944,13 +1944,121 @@
   "source_id": "src_cutoff_2025_scrape"
  },
  {
-  "id": "cao-dang-cong-nghe-va-kinh-te-bao-loc",
-  "name": "Cao Đẳng Công Nghệ Và Kinh Tế Bảo Lộc",
-  "province": "Lâm Đồng",
+  "id": "dai-hoc-cong-nghe-dai-hoc-quoc-gia-ha-noi",
+  "name": "Đại học Công nghệ - Đại học Quốc gia Hà Nội",
+  "province": "Hà Nội",
   "aliases": [
-   "Cao Đẳng Công Nghệ Và Kinh Tế Bảo Lộc"
+   "Đại học Công nghệ - Đại học Quốc gia Hà Nội"
   ],
-  "source_id": "src_936b527131"
+  "source_id": "src_4e3faec63d"
+ },
+ {
+  "id": "dai-hoc-cong-nghiep-ha-noi",
+  "name": "Đại học Công nghiệp Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Công nghiệp Hà Nội"
+  ],
+  "source_id": "src_42ec40f603"
+ },
+ {
+  "id": "dai-hoc-cong-thuong-tp-hcm",
+  "name": "Đại học Công Thương TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Công Thương TP HCM"
+  ],
+  "source_id": "src_d7be1c1c2d"
+ },
+ {
+  "id": "dai-hoc-khoa-hoc-tu-nhien-dai-hoc-quoc-gia-ha-noi",
+  "name": "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội"
+  ],
+  "source_id": "src_4f0c88bbb4"
+ },
+ {
+  "id": "dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi",
+  "name": "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội"
+  ],
+  "source_id": "src_a71d0ef9cf"
+ },
+ {
+  "id": "dai-hoc-kinh-te-tp-hcm",
+  "name": "Đại học Kinh tế TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Kinh tế TP HCM"
+  ],
+  "source_id": "src_473fe10388"
+ },
+ {
+  "id": "dai-hoc-mo-tp-hcm",
+  "name": "Đại học Mở TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Mở TP HCM"
+  ],
+  "source_id": "src_b67cf82108"
+ },
+ {
+  "id": "dai-hoc-ngan-hang-tp-hcm",
+  "name": "Đại học Ngân hàng TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Ngân hàng TP HCM"
+  ],
+  "source_id": "src_e7114807cf"
+ },
+ {
+  "id": "hoc-vien-ngan-hang",
+  "name": "Học viện Ngân hàng",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Ngân hàng"
+  ],
+  "source_id": "src_e9f7d37b40"
+ },
+ {
+  "id": "hoc-vien-nong-nghiep-viet-nam",
+  "name": "Học viện Nông nghiệp Việt Nam",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Nông nghiệp Việt Nam"
+  ],
+  "source_id": "src_f1fc663a61"
+ },
+ {
+  "id": "khoa-ky-thuat-va-cong-nghe-dai-hoc-hue",
+  "name": "Khoa Kỹ thuật và Công Nghệ - Đại học Huế",
+  "province": "Huế",
+  "aliases": [
+   "Khoa Kỹ thuật và Công Nghệ - Đại học Huế"
+  ],
+  "source_id": "src_156fc22b3b"
+ },
+ {
+  "id": "khoa-quoc-te-dai-hoc-hue",
+  "name": "Khoa Quốc Tế - Đại học Huế",
+  "province": "Huế",
+  "aliases": [
+   "Khoa Quốc Tế - Đại học Huế"
+  ],
+  "source_id": "src_156fc22b3b"
+ },
+ {
+  "id": "truong-du-lich-dai-hoc-hue",
+  "name": "Trường Du lịch - Đại học Huế",
+  "province": "Huế",
+  "aliases": [
+   "Trường Du lịch - Đại học Huế"
+  ],
+  "source_id": "src_1198c57cc1"
  },
  {
   "id": "dai-hoc-an-giang-dai-hoc-quoc-gia-tp-hcm",
@@ -1959,16 +2067,7 @@
   "aliases": [
    "Đại học An Giang - Đại học Quốc gia TP HCM"
   ],
-  "source_id": "src_ed7f2e4ba3"
- },
- {
-  "id": "dai-hoc-an-ninh-nhan-dan",
-  "name": "Đại học An Ninh Nhân Dân",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học An Ninh Nhân Dân"
-  ],
-  "source_id": "src_f431b13765"
+  "source_id": "src_fc3a3787f4"
  },
  {
   "id": "dai-hoc-bach-khoa-ha-noi",
@@ -1984,7 +2083,7 @@
    "Đại học Bách khoa Hà Nội",
    "đại học bách khoa hà nội"
   ],
-  "source_id": "src_7f3f943dff"
+  "source_id": "src_fc3a3787f4"
  },
  {
   "id": "dai-hoc-can-tho",
@@ -1993,7 +2092,392 @@
   "aliases": [
    "Đại học Cần Thơ"
   ],
-  "source_id": "src_fc699fd582"
+  "source_id": "src_0c60107a26"
+ },
+ {
+  "id": "dai-hoc-cong-doan",
+  "name": "Đại học Công đoàn",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Công đoàn"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-cong-nghe-thong-tin-dai-hoc-quoc-gia-tp-hcm",
+  "name": "Đại học Công nghệ Thông tin - Đại học Quốc gia TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Công nghệ Thông tin - Đại học Quốc gia TP HCM"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-cong-nghe-thong-tin-va-truyen-thong-dai-hoc-thai-nguyen",
+  "name": "Đại học Công Nghệ Thông Tin và Truyền Thông - Đại học Thái Nguyên",
+  "province": "Thái Nguyên",
+  "aliases": [
+   "Đại học Công Nghệ Thông Tin và Truyền Thông - Đại học Thái Nguyên"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-giao-thong-van-tai-co-so-phia-bac",
+  "name": "Đại học Giao thông Vận tải ( Cơ sở Phía Bắc )",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Giao thông Vận tải ( Cơ sở Phía Bắc )"
+  ],
+  "source_id": "src_0c60107a26"
+ },
+ {
+  "id": "dai-hoc-ha-noi",
+  "name": "Đại học Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Hà Nội"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-hoa-sen",
+  "name": "Đại học Hoa Sen",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Hoa Sen"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-khoa-hoc-tu-nhien-dai-hoc-quoc-gia-tp-hcm",
+  "name": "Đại học Khoa học Tự nhiên - Đại học Quốc gia TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Khoa học Tự nhiên - Đại học Quốc gia TP HCM"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-kinh-te-ky-thuat-cong-nghiep",
+  "name": "Đại học Kinh Tế Kỹ Thuật Công Nghiệp",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Kinh Tế Kỹ Thuật Công Nghiệp"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-kinh-te-luat-dai-hoc-quoc-gia-tp-hcm",
+  "name": "Đại học Kinh tế - Luật, Đại học Quốc gia TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Kinh tế - Luật, Đại học Quốc gia TP HCM"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-ky-thuat-y-te-hai-duong",
+  "name": "Đại học Kỹ thuật Y tế Hải Dương",
+  "province": "Hải Phòng",
+  "aliases": [
+   "Đại học Kỹ thuật Y tế Hải Dương"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-luat-dai-hoc-hue",
+  "name": "Đại học Luật - Đại học Huế",
+  "province": "Huế",
+  "aliases": [
+   "Đại học Luật - Đại học Huế"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-luat-ha-noi",
+  "name": "Đại học Luật Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Luật Hà Nội"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-mo-ha-noi",
+  "name": "Đại học Mở Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Mở Hà Nội"
+  ],
+  "source_id": "src_0c60107a26"
+ },
+ {
+  "id": "dai-hoc-nam-can-tho",
+  "name": "Đại học Nam Cần Thơ",
+  "province": "Cần Thơ",
+  "aliases": [
+   "Đại học Nam Cần Thơ"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-ngoai-ngu-dai-hoc-quoc-gia-ha-noi",
+  "name": "Đại học Ngoại ngữ - Đại học Quốc Gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Ngoại ngữ - Đại học Quốc Gia Hà Nội"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-nguyen-tat-thanh",
+  "name": "Đại học Nguyễn Tất Thành",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Nguyễn Tất Thành"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-nong-lam-tp-hcm",
+  "name": "Đại học Nông Lâm TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Nông Lâm TP HCM"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-quan-ly-va-cong-nghe-hai-phong",
+  "name": "Đại học Quản lý và Công nghệ Hải Phòng",
+  "province": "Hải Phòng",
+  "aliases": [
+   "Đại học Quản lý và Công nghệ Hải Phòng"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-sai-gon",
+  "name": "Đại học Sài Gòn",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Sài Gòn"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-su-pham-ha-noi",
+  "name": "Đại học Sư phạm Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Sư phạm Hà Nội"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-su-pham-the-duc-the-thao-ha-noi",
+  "name": "Đại Học Sư Phạm Thể Dục Thể Thao Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "dai hoc su pham the duc the thao ha noi",
+   "Đại Học Sư Phạm Thể Dục Thể Thao Hà Nội",
+   "đại học sư phạm thể dục thể thao hà nội"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-thang-long",
+  "name": "Đại học Thăng Long",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Thăng Long"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-thuong-mai",
+  "name": "Đại học Thương mại",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Thương mại"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-ton-duc-thang",
+  "name": "Đại học Tôn Đức Thắng",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Tôn Đức Thắng"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-van-hien",
+  "name": "Đại học Văn Hiến",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Văn Hiến"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "dai-hoc-van-lang",
+  "name": "Đại học Văn Lang",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Văn Lang"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-y-duoc-dai-hoc-quoc-gia-ha-noi",
+  "name": "Đại học Y Dược - Đại học Quốc Gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Y Dược - Đại học Quốc Gia Hà Nội"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-y-duoc-hai-phong",
+  "name": "Đại học Y Dược Hải Phòng",
+  "province": "Hải Phòng",
+  "aliases": [
+   "Đại học Y Dược Hải Phòng"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "dai-hoc-y-duoc-thai-binh",
+  "name": "Đại học Y Dược Thái Bình",
+  "province": "Hưng Yên",
+  "aliases": [
+   "Đại học Y Dược Thái Bình"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-y-duoc-tp-hcm",
+  "name": "Đại học Y Dược TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "dh y duoc tphcm",
+   "ump",
+   "y duoc tphcm",
+   "y dược tphcm",
+   "y tphcm",
+   "Đại học Y Dược TP HCM"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-y-ha-noi",
+  "name": "Đại học Y Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học Y Hà Nội"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "dai-hoc-y-khoa-pham-ngoc-thach",
+  "name": "Đại học Y khoa Phạm Ngọc Thạch",
+  "province": "TP HCM",
+  "aliases": [
+   "Đại học Y khoa Phạm Ngọc Thạch"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "hoc-vien-bao-chi-va-tuyen-truyen",
+  "name": "Học viện Báo chí và Tuyên truyền",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Báo chí và Tuyên truyền"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "hoc-vien-hang-khong-viet-nam",
+  "name": "Học viện Hàng không Việt Nam",
+  "province": "TP HCM",
+  "aliases": [
+   "Học viện Hàng không Việt Nam"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "hoc-vien-ngoai-giao",
+  "name": "Học viện Ngoại giao",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Ngoại giao"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "hoc-vien-quan-y-he-quan-su",
+  "name": "Học viện Quân Y - Hệ Quân sự",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Quân Y - Hệ Quân sự"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "hoc-vien-tai-chinh",
+  "name": "Học viện Tài chính",
+  "province": "Hà Nội",
+  "aliases": [
+   "Học viện Tài chính"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "truong-luat-dai-hoc-quoc-gia-ha-noi",
+  "name": "Trường Luật - Đại học Quốc gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Trường Luật - Đại học Quốc gia Hà Nội"
+  ],
+  "source_id": "src_391cf88bdc"
+ },
+ {
+  "id": "truong-quan-tri-va-kinh-doanh-dai-hoc-quoc-gia-ha-noi",
+  "name": "Trường Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Trường Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội"
+  ],
+  "source_id": "src_fc3a3787f4"
+ },
+ {
+  "id": "truong-quoc-te-dai-hoc-quoc-gia-ha-noi",
+  "name": "Trường Quốc Tế - Đại học Quốc Gia Hà Nội",
+  "province": "Hà Nội",
+  "aliases": [
+   "Trường Quốc Tế - Đại học Quốc Gia Hà Nội"
+  ],
+  "source_id": "src_f477af16d4"
+ },
+ {
+  "id": "cao-dang-cong-nghe-va-kinh-te-bao-loc",
+  "name": "Cao Đẳng Công Nghệ Và Kinh Tế Bảo Lộc",
+  "province": "Lâm Đồng",
+  "aliases": [
+   "Cao Đẳng Công Nghệ Và Kinh Tế Bảo Lộc"
+  ],
+  "source_id": "src_936b527131"
+ },
+ {
+  "id": "dai-hoc-an-ninh-nhan-dan",
+  "name": "Đại học An Ninh Nhân Dân",
+  "province": "Hà Nội",
+  "aliases": [
+   "Đại học An Ninh Nhân Dân"
+  ],
+  "source_id": "src_f431b13765"
  },
  {
   "id": "dai-hoc-canh-sat-nhan-dan",
@@ -2005,42 +2489,6 @@
   "source_id": "src_b5e596c72b"
  },
  {
-  "id": "dai-hoc-cong-doan",
-  "name": "Đại học Công đoàn",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Công đoàn"
-  ],
-  "source_id": "src_d7a6dca1fb"
- },
- {
-  "id": "dai-hoc-cong-nghe-dai-hoc-quoc-gia-ha-noi",
-  "name": "Đại học Công nghệ - Đại học Quốc gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Công nghệ - Đại học Quốc gia Hà Nội"
-  ],
-  "source_id": "src_38653fbd05"
- },
- {
-  "id": "dai-hoc-cong-nghe-thong-tin-dai-hoc-quoc-gia-tp-hcm",
-  "name": "Đại học Công nghệ Thông tin - Đại học Quốc gia TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Công nghệ Thông tin - Đại học Quốc gia TP HCM"
-  ],
-  "source_id": "src_646b139a07"
- },
- {
-  "id": "dai-hoc-cong-nghe-thong-tin-va-truyen-thong-dai-hoc-thai-nguyen",
-  "name": "Đại học Công Nghệ Thông Tin và Truyền Thông - Đại học Thái Nguyên",
-  "province": "Thái Nguyên",
-  "aliases": [
-   "Đại học Công Nghệ Thông Tin và Truyền Thông - Đại học Thái Nguyên"
-  ],
-  "source_id": "src_baaf49b55a"
- },
- {
   "id": "dai-hoc-cong-nghiep-va-thuong-mai-ha-noi",
   "name": "Đại học Công nghiệp và Thương mại Hà Nội",
   "province": "Hà Nội",
@@ -2048,33 +2496,6 @@
    "Đại học Công nghiệp và Thương mại Hà Nội"
   ],
   "source_id": "src_0427e2b662"
- },
- {
-  "id": "dai-hoc-cong-nghiep-ha-noi",
-  "name": "Đại học Công nghiệp Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Công nghiệp Hà Nội"
-  ],
-  "source_id": "src_bb334670cc"
- },
- {
-  "id": "dai-hoc-cong-thuong-tp-hcm",
-  "name": "Đại học Công Thương TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Công Thương TP HCM"
-  ],
-  "source_id": "src_9f1af5e2f7"
- },
- {
-  "id": "dai-hoc-quan-ly-va-cong-nghe-hai-phong",
-  "name": "Đại học Quản lý và Công nghệ Hải Phòng",
-  "province": "Hải Phòng",
-  "aliases": [
-   "Đại học Quản lý và Công nghệ Hải Phòng"
-  ],
-  "source_id": "src_3fcb478120"
  },
  {
   "id": "dai-hoc-giao-duc-dai-hoc-quoc-gia-ha-noi",
@@ -2086,60 +2507,6 @@
   "source_id": "src_7f3777468e"
  },
  {
-  "id": "dai-hoc-giao-thong-van-tai-co-so-phia-bac",
-  "name": "Đại học Giao thông Vận tải ( Cơ sở Phía Bắc )",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Giao thông Vận tải ( Cơ sở Phía Bắc )"
-  ],
-  "source_id": "src_b5e7d09eb7"
- },
- {
-  "id": "dai-hoc-ha-noi",
-  "name": "Đại học Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Hà Nội"
-  ],
-  "source_id": "src_1fbc19fa57"
- },
- {
-  "id": "dai-hoc-hoa-sen",
-  "name": "Đại học Hoa Sen",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Hoa Sen"
-  ],
-  "source_id": "src_0806e896b0"
- },
- {
-  "id": "dai-hoc-khoa-hoc-tu-nhien-dai-hoc-quoc-gia-ha-noi",
-  "name": "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội"
-  ],
-  "source_id": "src_0601bb42dc"
- },
- {
-  "id": "dai-hoc-khoa-hoc-tu-nhien-dai-hoc-quoc-gia-tp-hcm",
-  "name": "Đại học Khoa học Tự nhiên - Đại học Quốc gia TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Khoa học Tự nhiên - Đại học Quốc gia TP HCM"
-  ],
-  "source_id": "src_5147fb0e8c"
- },
- {
-  "id": "dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi",
-  "name": "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội"
-  ],
-  "source_id": "src_6c01388334"
- },
- {
   "id": "dai-hoc-kinh-te-dai-hoc-quoc-gia-ha-noi",
   "name": "Đại học Kinh Tế - Đại học Quốc Gia Hà Nội",
   "province": "Hà Nội",
@@ -2147,33 +2514,6 @@
    "Đại học Kinh Tế - Đại học Quốc Gia Hà Nội"
   ],
   "source_id": "src_9d04d7f157"
- },
- {
-  "id": "dai-hoc-kinh-te-ky-thuat-cong-nghiep",
-  "name": "Đại học Kinh Tế Kỹ Thuật Công Nghiệp",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Kinh Tế Kỹ Thuật Công Nghiệp"
-  ],
-  "source_id": "src_c1da508e93"
- },
- {
-  "id": "dai-hoc-kinh-te-luat-dai-hoc-quoc-gia-tp-hcm",
-  "name": "Đại học Kinh tế - Luật, Đại học Quốc gia TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Kinh tế - Luật, Đại học Quốc gia TP HCM"
-  ],
-  "source_id": "src_1d63cd2403"
- },
- {
-  "id": "dai-hoc-kinh-te-tp-hcm",
-  "name": "Đại học Kinh tế TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Kinh tế TP HCM"
-  ],
-  "source_id": "src_f7c7b343ed"
  },
  {
   "id": "hoc-vien-ky-thuat-va-cong-nghe-an-ninh",
@@ -2194,78 +2534,6 @@
   "source_id": "src_64493a71ee"
  },
  {
-  "id": "dai-hoc-ky-thuat-y-te-hai-duong",
-  "name": "Đại học Kỹ thuật Y tế Hải Dương",
-  "province": "Hải Phòng",
-  "aliases": [
-   "Đại học Kỹ thuật Y tế Hải Dương"
-  ],
-  "source_id": "src_25ed7b04dd"
- },
- {
-  "id": "dai-hoc-luat-dai-hoc-hue",
-  "name": "Đại học Luật - Đại học Huế",
-  "province": "Huế",
-  "aliases": [
-   "Đại học Luật - Đại học Huế"
-  ],
-  "source_id": "src_a7bfc3aa99"
- },
- {
-  "id": "dai-hoc-luat-ha-noi",
-  "name": "Đại học Luật Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Luật Hà Nội"
-  ],
-  "source_id": "src_6ff19a061d"
- },
- {
-  "id": "dai-hoc-mo-ha-noi",
-  "name": "Đại học Mở Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Mở Hà Nội"
-  ],
-  "source_id": "src_eaa00096af"
- },
- {
-  "id": "dai-hoc-mo-tp-hcm",
-  "name": "Đại học Mở TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Mở TP HCM"
-  ],
-  "source_id": "src_f93c462500"
- },
- {
-  "id": "dai-hoc-nam-can-tho",
-  "name": "Đại học Nam Cần Thơ",
-  "province": "Cần Thơ",
-  "aliases": [
-   "Đại học Nam Cần Thơ"
-  ],
-  "source_id": "src_c9bff6415d"
- },
- {
-  "id": "dai-hoc-ngan-hang-tp-hcm",
-  "name": "Đại học Ngân hàng TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Ngân hàng TP HCM"
-  ],
-  "source_id": "src_ccac0d1f9f"
- },
- {
-  "id": "dai-hoc-ngoai-ngu-dai-hoc-quoc-gia-ha-noi",
-  "name": "Đại học Ngoại ngữ - Đại học Quốc Gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Ngoại ngữ - Đại học Quốc Gia Hà Nội"
-  ],
-  "source_id": "src_5a8117e4ee"
- },
- {
   "id": "dai-hoc-ngoai-thuong-phia-bac",
   "name": "Đại học Ngoại thương (phía Bắc)",
   "province": "Hà Nội",
@@ -2275,15 +2543,6 @@
   "source_id": "src_7829755492"
  },
  {
-  "id": "dai-hoc-nguyen-tat-thanh",
-  "name": "Đại học Nguyễn Tất Thành",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Nguyễn Tất Thành"
-  ],
-  "source_id": "src_d8e13d124f"
- },
- {
   "id": "hoc-vien-hanh-chinh-va-quan-tri-cong",
   "name": "Học viện Hành chính và Quản trị công",
   "province": "Hà Nội",
@@ -2291,15 +2550,6 @@
    "Học viện Hành chính và Quản trị công"
   ],
   "source_id": "src_b3747f251d"
- },
- {
-  "id": "dai-hoc-nong-lam-tp-hcm",
-  "name": "Đại học Nông Lâm TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Nông Lâm TP HCM"
-  ],
-  "source_id": "src_960e45fdaa"
  },
  {
   "id": "hoc-vien-phong-chay-chua-chay-va-cuu-nan-cuu-ho",
@@ -2329,80 +2579,6 @@
   "source_id": "src_df4a64a70a"
  },
  {
-  "id": "dai-hoc-sai-gon",
-  "name": "Đại học Sài Gòn",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Sài Gòn"
-  ],
-  "source_id": "src_8602893351"
- },
- {
-  "id": "dai-hoc-su-pham-ha-noi",
-  "name": "Đại học Sư phạm Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Sư phạm Hà Nội"
-  ],
-  "source_id": "src_9cea0a2151"
- },
- {
-  "id": "dai-hoc-su-pham-the-duc-the-thao-ha-noi",
-  "name": "Đại Học Sư Phạm Thể Dục Thể Thao Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "dai hoc su pham the duc the thao ha noi",
-   "Đại Học Sư Phạm Thể Dục Thể Thao Hà Nội",
-   "đại học sư phạm thể dục thể thao hà nội"
-  ],
-  "source_id": "src_6325c76c39"
- },
- {
-  "id": "dai-hoc-thang-long",
-  "name": "Đại học Thăng Long",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Thăng Long"
-  ],
-  "source_id": "src_f6d90af207"
- },
- {
-  "id": "dai-hoc-thuong-mai",
-  "name": "Đại học Thương mại",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Thương mại"
-  ],
-  "source_id": "src_6598132620"
- },
- {
-  "id": "dai-hoc-ton-duc-thang",
-  "name": "Đại học Tôn Đức Thắng",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Tôn Đức Thắng"
-  ],
-  "source_id": "src_1cee14aa63"
- },
- {
-  "id": "dai-hoc-van-hien",
-  "name": "Đại học Văn Hiến",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Văn Hiến"
-  ],
-  "source_id": "src_f2effa2f3d"
- },
- {
-  "id": "dai-hoc-van-lang",
-  "name": "Đại học Văn Lang",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Văn Lang"
-  ],
-  "source_id": "src_d912f391da"
- },
- {
   "id": "dai-hoc-viet-nhat-dai-hoc-quoc-gia-ha-noi",
   "name": "Đại học Việt Nhật - Đại học Quốc gia Hà Nội",
   "province": "Hà Nội",
@@ -2412,65 +2588,6 @@
   "source_id": "src_5dda39c49b"
  },
  {
-  "id": "dai-hoc-y-duoc-dai-hoc-quoc-gia-ha-noi",
-  "name": "Đại học Y Dược - Đại học Quốc Gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Y Dược - Đại học Quốc Gia Hà Nội"
-  ],
-  "source_id": "src_08a3649d05"
- },
- {
-  "id": "dai-hoc-y-duoc-hai-phong",
-  "name": "Đại học Y Dược Hải Phòng",
-  "province": "Hải Phòng",
-  "aliases": [
-   "Đại học Y Dược Hải Phòng"
-  ],
-  "source_id": "src_f46ee2b9e1"
- },
- {
-  "id": "dai-hoc-y-duoc-thai-binh",
-  "name": "Đại học Y Dược Thái Bình",
-  "province": "Hưng Yên",
-  "aliases": [
-   "Đại học Y Dược Thái Bình"
-  ],
-  "source_id": "src_939bb78c62"
- },
- {
-  "id": "dai-hoc-y-duoc-tp-hcm",
-  "name": "Đại học Y Dược TP HCM",
-  "province": "TP HCM",
-  "aliases": [
-   "dh y duoc tphcm",
-   "ump",
-   "y duoc tphcm",
-   "y dược tphcm",
-   "y tphcm",
-   "Đại học Y Dược TP HCM"
-  ],
-  "source_id": "src_93bc56ff36"
- },
- {
-  "id": "dai-hoc-y-ha-noi",
-  "name": "Đại học Y Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Đại học Y Hà Nội"
-  ],
-  "source_id": "src_172c8a516d"
- },
- {
-  "id": "dai-hoc-y-khoa-pham-ngoc-thach",
-  "name": "Đại học Y khoa Phạm Ngọc Thạch",
-  "province": "TP HCM",
-  "aliases": [
-   "Đại học Y khoa Phạm Ngọc Thạch"
-  ],
-  "source_id": "src_12a05e3f23"
- },
- {
   "id": "hoc-vien-an-ninh-nhan-dan",
   "name": "Học viện An Ninh Nhân Dân",
   "province": "Hà Nội",
@@ -2478,15 +2595,6 @@
    "Học viện An Ninh Nhân Dân"
   ],
   "source_id": "src_39bec0b3af"
- },
- {
-  "id": "hoc-vien-bao-chi-va-tuyen-truyen",
-  "name": "Học viện Báo chí và Tuyên truyền",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Báo chí và Tuyên truyền"
-  ],
-  "source_id": "src_3e6f265d4f"
  },
  {
   "id": "hoc-vien-canh-sat-nhan-dan",
@@ -2507,15 +2615,6 @@
   "source_id": "src_86633e3bc2"
  },
  {
-  "id": "hoc-vien-hang-khong-viet-nam",
-  "name": "Học viện Hàng không Việt Nam",
-  "province": "TP HCM",
-  "aliases": [
-   "Học viện Hàng không Việt Nam"
-  ],
-  "source_id": "src_55d69f95ba"
- },
- {
   "id": "hoc-vien-hau-can-he-dan-su",
   "name": "Học Viện Hậu Cần - Hệ Dân sự",
   "province": "Hà Nội",
@@ -2523,105 +2622,6 @@
    "Học Viện Hậu Cần - Hệ Dân sự"
   ],
   "source_id": "src_cdc91fff47"
- },
- {
-  "id": "hoc-vien-ngan-hang",
-  "name": "Học viện Ngân hàng",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Ngân hàng"
-  ],
-  "source_id": "src_93fe967e06"
- },
- {
-  "id": "hoc-vien-ngoai-giao",
-  "name": "Học viện Ngoại giao",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Ngoại giao"
-  ],
-  "source_id": "src_7e6e58a033"
- },
- {
-  "id": "hoc-vien-nong-nghiep-viet-nam",
-  "name": "Học viện Nông nghiệp Việt Nam",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Nông nghiệp Việt Nam"
-  ],
-  "source_id": "src_48b8614967"
- },
- {
-  "id": "hoc-vien-quan-y-he-quan-su",
-  "name": "Học viện Quân Y - Hệ Quân sự",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Quân Y - Hệ Quân sự"
-  ],
-  "source_id": "src_df4d28c70b"
- },
- {
-  "id": "hoc-vien-tai-chinh",
-  "name": "Học viện Tài chính",
-  "province": "Hà Nội",
-  "aliases": [
-   "Học viện Tài chính"
-  ],
-  "source_id": "src_4a02a74c17"
- },
- {
-  "id": "truong-du-lich-dai-hoc-hue",
-  "name": "Trường Du lịch - Đại học Huế",
-  "province": "Huế",
-  "aliases": [
-   "Trường Du lịch - Đại học Huế"
-  ],
-  "source_id": "src_e2a8878457"
- },
- {
-  "id": "khoa-ky-thuat-va-cong-nghe-dai-hoc-hue",
-  "name": "Khoa Kỹ thuật và Công Nghệ - Đại học Huế",
-  "province": "Huế",
-  "aliases": [
-   "Khoa Kỹ thuật và Công Nghệ - Đại học Huế"
-  ],
-  "source_id": "src_07c53f7622"
- },
- {
-  "id": "truong-luat-dai-hoc-quoc-gia-ha-noi",
-  "name": "Trường Luật - Đại học Quốc gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Trường Luật - Đại học Quốc gia Hà Nội"
-  ],
-  "source_id": "src_db1b4e6792"
- },
- {
-  "id": "truong-quan-tri-va-kinh-doanh-dai-hoc-quoc-gia-ha-noi",
-  "name": "Trường Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Trường Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội"
-  ],
-  "source_id": "src_73291ac6ee"
- },
- {
-  "id": "truong-quoc-te-dai-hoc-quoc-gia-ha-noi",
-  "name": "Trường Quốc Tế - Đại học Quốc Gia Hà Nội",
-  "province": "Hà Nội",
-  "aliases": [
-   "Trường Quốc Tế - Đại học Quốc Gia Hà Nội"
-  ],
-  "source_id": "src_d6a1e55332"
- },
- {
-  "id": "khoa-quoc-te-dai-hoc-hue",
-  "name": "Khoa Quốc Tế - Đại học Huế",
-  "province": "Huế",
-  "aliases": [
-   "Khoa Quốc Tế - Đại học Huế"
-  ],
-  "source_id": "src_d1a72fee70"
  },
  {
   "id": "truong-dai-hoc-khoa-hoc-suc-khoe",
@@ -2640,5 +2640,123 @@
    "Trường Sĩ Quan Kĩ Thuật Quân Sự -  Hệ Quân sự - Đại Học Trần Đại Nghĩa"
   ],
   "source_id": "src_04070bdec2"
+ },
+ {
+  "id": "phan-hieu-dai-hoc-thai-nguyen-tai-lao-cai",
+  "name": "Phân hiệu Đại học Thái Nguyên tại Lào Cai",
+  "province": "Lào Cai",
+  "aliases": [
+   "Phân hiệu Đại học Thái Nguyên tại Lào Cai",
+   "Đại học Thái Nguyên tại Lào Cai"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-ba-ria-vung-tau",
+  "name": "Đại học Bà Rịa - Vũng Tàu",
+  "province": "Bà Rịa- Vũng Tàu",
+  "aliases": [
+   "BVU",
+   "ĐH Bà Rịa Vũng Tàu",
+   "Đại học Bà Rịa - Vũng Tàu"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-chu-van-an",
+  "name": "Đại học Chu Văn An",
+  "province": "Hưng Yên",
+  "aliases": [
+   "ĐH Chu Văn An",
+   "Đại học Chu Văn An",
+   "Đại học Intracom"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-cong-nghiep-quang-ninh",
+  "name": "Đại học Công nghiệp Quảng Ninh",
+  "province": "Quảng Ninh",
+  "aliases": [
+   "ĐH Công nghiệp Quảng Ninh",
+   "Đại học Công nghiệp Quảng Ninh"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-hai-phong",
+  "name": "Đại học Hải Phòng",
+  "province": "Hải Phòng",
+  "aliases": [
+   "ĐH Hải Phòng",
+   "Đại học Hải Phòng"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-kinh-te-quoc-dan",
+  "name": "Đại học Kinh tế Quốc dân",
+  "province": "Hà Nội",
+  "aliases": [
+   "KTQD",
+   "Kinh tế Quốc dân",
+   "ĐH Kinh tế Quốc dân",
+   "Đại học Kinh tế Quốc dân"
+  ],
+  "source_id": "src_7b29a23c81",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-su-pham-tp-hcm",
+  "name": "Đại học Sư phạm TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "HCMUE",
+   "ĐH Sư phạm TP HCM",
+   "Đại học Sư phạm TP HCM",
+   "Đại học Sư phạm Thành phố Hồ Chí Minh"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-thanh-dong",
+  "name": "Đại học Thành Đông",
+  "province": "Hải Dương",
+  "aliases": [
+   "ĐH Thành Đông",
+   "Đại học Thành Đông"
+  ],
+  "source_id": "src_f477af16d4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-tai-chinh-marketing",
+  "name": "Đại học Tài chính - Marketing",
+  "province": "TP HCM",
+  "aliases": [
+   "UFM",
+   "ĐH Tài chính Marketing",
+   "Đại học Tài chính - Marketing"
+  ],
+  "source_id": "src_fc3a3787f4",
+  "phrase_only": true
+ },
+ {
+  "id": "dai-hoc-tai-nguyen-va-moi-truong-tp-hcm",
+  "name": "Đại học Tài nguyên và Môi trường TP HCM",
+  "province": "TP HCM",
+  "aliases": [
+   "HCMUNRE",
+   "ĐH Tài nguyên và Môi trường TP HCM",
+   "Đại học Tài nguyên và Môi trường TP HCM"
+  ],
+  "source_id": "src_51e93bf54a",
+  "phrase_only": true
  }
 ]

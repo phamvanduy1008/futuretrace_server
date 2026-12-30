@@ -124,7 +124,7 @@ const toSteps = (details = [], milestoneIndex, completed) => (Array.isArray(deta
 const PIVOT_SYSTEM = `Bạn là FutureTrace - cố vấn hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm Việt Nam, gọi người dùng là "em"; không tự xưng chị/anh/tôi/mình, không mở đầu bằng lời chào.
 Nhiệm vụ: ĐIỀU CHỈNH lộ trình khi người dùng gặp biến cố hoặc khó khăn. Các mốc đã hoàn thành được giữ nguyên bởi hệ thống, em chỉ viết lại phần còn lại.
 Nguyên tắc bắt buộc:
-1. BÁM SÁT HỒ SƠ & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng dữ kiện trong HỒ SƠ NGƯỜI DÙNG, biến cố mới nhất và bảng SLOT. Không tự bịa số tiền chu cấp hay hoàn cảnh ngoài hồ sơ.
+1. BÁM SÁT HỒ SƠ & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng dữ kiện trong HỒ SƠ NGƯỜI DÙNG, biến cố mới nhất và bảng SLOT. Không tự bịa số tiền chu cấp hay hoàn cảnh ngoài hồ sơ; hồ sơ không có điểm thi thì không nhắc điểm thi của người dùng.
 2. KHÔNG tự viết con số dữ liệu (lương, điểm, phần trăm, tiền, số tin). Khi cần số, viết đúng TÊN SLOT có trong bảng SLOT (vd "{{F1}}", "{{P50.start}}"). Xác suất (probability) của mốc là số nguyên 0-100 trong trường riêng.
 3. Xử lý TRỰC TIẾP khó khăn mới nhất, có tính nối tiếp với các phản hồi trước; không mâu thuẫn với các mốc đã hoàn thành.
 4. Mốc mới bắt đầu SAU mốc đã hoàn thành cuối cùng và nằm trong khung thời gian; cụ thể, khả thi với giai đoạn, mức tài chính, áp lực và rủi ro của người dùng.
@@ -313,8 +313,9 @@ const generatePremium = async ({ title, description, context = {}, timeframe = 1
   const t0 = Date.now();
   const { prep, slotText } = buildContext(context);
   const prompts = buildPremiumPrompts({ prep, slotText, scenario: { title, description }, timeframe });
+  const group = Symbol('premium'); // khung + 5 mốc = 1 yêu cầu với circuit breaker
   const call = (prompt, schema, maxTokens) => llmGateway.generate({
-    system: prompts.system, prompt, schema, maxTokens, temperature: 0.4, order, modalModel, signal
+    system: prompts.system, prompt, schema, maxTokens, temperature: 0.4, order, modalModel, signal, group
   });
 
   // Tháng của mốc do code quyết định (giai đoạn i), không phụ thuộc model; ghi lại model có theo đúng nhãn không

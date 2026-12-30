@@ -42,7 +42,22 @@ const collectAllowed = ({ facts = [], quant = null, input = {} }) => {
   push(input.expectedScore);
   push(input.budgetPerYearMillion);
   for (const m of `${input.decision || ''} ${input.otherFactors || ''}`.matchAll(CLAIM_RE)) push(toNumber(m[1]));
+  // Người dùng không cung cấp điểm: câu khẳng định điểm của người dùng bị loại (xem USER_SCORE_CLAIM)
+  allowed.banScore = !userProvidedScore(input);
   return allowed;
+};
+
+/**
+ * Câu khẳng định ĐIỂM CỦA NGƯỜI DÙNG ("với điểm thi 27 của em", "em đạt 25 điểm", "điểm của em khá tốt").
+ * Khi người dùng không cung cấp điểm (form hoặc câu mô tả), các câu này là bịa và bị loại, kể cả khi không có số.
+ * Lời khuyên chung ("ôn luyện để nâng điểm thi") không bị ảnh hưởng.
+ */
+const USER_SCORE_CLAIM = /(điểm thi (đại học |thpt |tốt nghiệp )?(dự kiến )?của (em|bạn)|điểm (số |xét tuyển |dự kiến )?của (em|bạn)|(em|bạn) (được|đạt|có|thi được|thi đạt|đã đạt) (khoảng |tầm )?\d+([.,]\d+)? ?điểm|với (mức |số )?(điểm|\d+([.,]\d+)? ?điểm)( thi| dự kiến)?( là \d+([.,]\d+)?)? (của em|của bạn|như (em|bạn))|với điểm thi|profile thi|hồ sơ thi đại học (rất )?(tốt|mạnh|đẹp))/i;
+
+const userProvidedScore = (input = {}) => {
+  const n = Number(input.expectedScore);
+  if (Number.isFinite(n) && n > 0 && input.expectedScore !== '' && input.expectedScore !== null) return true;
+  return /\d{1,2}(?:[.,]\d{1,2})?\s*điểm/i.test(`${input.decision || ''} ${input.otherFactors || ''}`);
 };
 
 const isGrounded = (value, allowed) => allowed.some(a => {
@@ -58,6 +73,10 @@ const verifyText = (text, allowed) => {
   let grounded = 0;
   const removed = [];
   const kept = sentences.filter((sentence) => {
+    if (allowed.banScore && USER_SCORE_CLAIM.test(sentence)) {
+      removed.push(sentence.trim());
+      return false;
+    }
     const found = [...sentence.matchAll(CLAIM_RE)];
     if (!found.length) return true;
     let ok = true;
@@ -126,6 +145,10 @@ const verifyDataText = (text, allowed) => {
   let grounded = 0;
   const removed = [];
   const kept = sentences.filter((sentence) => {
+    if (allowed.banScore && USER_SCORE_CLAIM.test(sentence)) {
+      removed.push(sentence.trim());
+      return false;
+    }
     if (!DATA_KEYWORDS.test(sentence)) return true;
     let ok = true;
     for (const m of sentence.matchAll(CLAIM_RE)) {
@@ -139,4 +162,4 @@ const verifyDataText = (text, allowed) => {
   return { text: kept.join(' ').trim(), claims, grounded, removed };
 };
 
-module.exports = { verifySimulation, verifyText, verifyDataText, collectAllowed, CLAIM_RE, DATA_KEYWORDS, isDataSentence };
+module.exports = { verifySimulation, verifyText, verifyDataText, collectAllowed, CLAIM_RE, DATA_KEYWORDS, isDataSentence, USER_SCORE_CLAIM, userProvidedScore };

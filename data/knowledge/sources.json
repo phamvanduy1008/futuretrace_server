@@ -24,9 +24,369 @@
   "publisher": "FutureTrace",
   "url": null,
   "tier": "curated",
-  "retrieved_at": "2026-10-22",
+  "retrieved_at": "2026-12-29",
   "extraction": "manual",
   "verified": true
+ },
+ "src_4ecd52bda3": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Bách Khoa - Đại học Đà Nẵng",
+  "url": "https://ts.udn.vn/DHCD/Chinhquy/diemchuan/9256",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_35aecf0550": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Bách Khoa - Đại học Đà Nẵng",
+  "url": "https://ts.udn.vn/DHCD/Chinhquy/diemchuan/10452",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_072fc91ec5": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Bách Khoa - Đại học Đà Nẵng",
+  "url": "https://ts.udn.vn/DHCD/Chinhquy/diemchuan/13365",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_4e3faec63d": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghệ - Đại học Quốc gia Hà Nội",
+  "url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/QHI_De-an-TS-DHCQ-nam-2024.pdf",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_596742947a": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghệ - Đại học Quốc gia Hà Nội",
+  "url": "https://tuyensinh.uet.vnu.edu.vn/uncategorized/thong-bao-diem-trung-tuyen-vao-truong-dh-cong-nghe-dhqghn-nam-2023-theo-phuong-thuc-thpt/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_fd081ac757": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghệ - Đại học Quốc gia Hà Nội",
+  "url": "https://tuyensinh.uet.vnu.edu.vn/tin-tuyen-sinh/thong-bao-diem-trung-tuyen-vao-truong-dai-hoc-cong-nghe-dhqghn-nam-2024-theo-phuong-thuc-thpt/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_d0248061d8": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghệ Giao thông vận tải",
+  "url": "https://utt.edu.vn/vn/tuyensinh/tuyen-sinh/dai-hoc-chinh-quy/diem-trung-tuyen-dai-hoc-chinh-quy-utt-nam-2023-va-2024-a16132.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_a4cf29b003": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghệ Giao thông vận tải",
+  "url": "https://www.utt.edu.vn/utt/tin-tuc/diem-trung-tuyen-dai-hoc-he-chinh-quy-theo-phuong-thuc-xet-tuyen-bang-ket-qua-thi-thpt-nam-2022-a14382.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_42ec40f603": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghiệp Hà Nội",
+  "url": "https://tuyensinh.haui.edu.vn/de-an-tuyen-sinh-dai-hoc/de-an-tuyen-sinh-trinh-do-dai-hoc-nam-2023/6433c495ed3e304aa4d6e041",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_c4e1b56441": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công nghiệp Hà Nội",
+  "url": "https://tuyensinh.haui.edu.vn/tin-tuc/ket-qua-xet-tuyen-dai-hoc-chinh-quy-nam-2024/66c098473a85982920fb937f",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_d7be1c1c2d": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Công Thương TP HCM",
+  "url": "https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-phuong-thuc-diem-thi-tot-nghiep-thpt-cua-truong-dai-hoc-cong-thuong-tp-hcm-nam-2024",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_5553116478": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Đà Lạt",
+  "url": "https://dlu.edu.vn/wp-content/uploads/2023/07/Deantuyensinh_2023_TDL.pdf",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_1198c57cc1": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa Học - Đại học Huế",
+  "url": "https://tuyensinh.hueuni.edu.vn/News/Download/10530",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_156fc22b3b": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa Học - Đại học Huế",
+  "url": "https://hueuni.edu.vn/portal/vi/data/ntahuucas/20230822_174421_20_QD_TT_THPT_DOT1_2023_signed_signed11_(1).pdf",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_4f0c88bbb4": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội",
+  "url": "https://vnu.edu.vn/diem-chuan-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2023-post33562.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_40db8c9a3e": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa học tự nhiên - Đại học Quốc Gia Hà Nội",
+  "url": "https://hus.vnu.edu.vn/thong-bao/dao-tao-tuyen-sinh/diem-chuan-trung-tuyen-theo-ket-qua-thi-tot-nghiep-thpt-nam-2024-140618",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_a71d0ef9cf": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội",
+  "url": "https://ussh.vnu.edu.vn/vi/news/dao-tao/diem-chuan-diem-trung-tuyen-dai-hoc-chinh-quy-3-nam-gan-nhat-cua-truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-dai-hoc-quoc-gia-ha-noi-22756.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_07d6212b9b": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội",
+  "url": "https://www.ussh.vnu.edu.vn/vi/tuyen-sinh/tuyen-sinh-dai-hoc-chinh-quy/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-phuong-thuc-xet-tuyen-ket-qua-thi-thpt-nam-2024-9.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_473fe10388": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Kinh tế TP HCM",
+  "url": "https://tuyensinh.ueh.edu.vn/bai-viet/ueh-cong-bo-diem-chuan-cac-phuong-thuc-xet-tuyen-dai-hoc-chinh-quy-2024-ke-hoach-nhap-hoc-va-chuong-trinh-hoc-bong-tin-dung-hoc-tap/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_b67cf82108": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Mở TP HCM",
+  "url": "https://tuyensinh.ou.edu.vn/thong-bao-diem-chuan-trung-tuyen-phuong-thuc-su-dung-kq-thi-tn-thpt-2024",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_e7114807cf": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Ngân hàng TP HCM",
+  "url": "https://hub.edu.vn/tin-tuc-su-kien/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2024-truong-dai-hoc-ngan-hang-tp-ho-chi-minh-105793.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_2b6c659593": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Nha Trang",
+  "url": "https://tuyensinh.ntu.edu.vn/diem-trung-tuyen-cac-nam",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_ddc506b2e6": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Quảng Nam",
+  "url": "https://qnamuni.edu.vn/wp-content/uploads/2024/05/801-Deantuyensinh2024_cap-nhat-1.pdf",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_820dcd0c22": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Sư phạm Hà Nội 2",
+  "url": "https://maths.hpu2.edu.vn/thong-bao-diem-du-dieu-kien-trung-tuyen-dai-hoc-chinh-quy-theo-phuong-thuc-xet-tuyen-su-dung-ket-qua-thi-tot-nghiep-thpt-nam-2023.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_95c34764c3": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Sư phạm Hà Nội 2",
+  "url": "https://tuyensinh.hpu2.edu.vn/chi-tiet/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-dot-1-nam-2024-theo-phuong-thuc-xet-tuyen-su-dung-ket-qua-thi-tot-nghiep-thpt-nam-2024.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_297a65ca0b": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Tây Nguyên",
+  "url": "https://tuyensinh.ttn.edu.vn/2022/09/15/diemchuandot1-2022/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_b387fdd5c1": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Tây Nguyên",
+  "url": "https://tuyensinh.ttn.edu.vn/2023/08/22/diemchuandot1-2023/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_8da20e194c": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Tây Nguyên",
+  "url": "https://tuyensinh.ttn.edu.vn/2024/08/17/diemchuandot1-2024/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_4321f3d17d": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Thủ Dầu Một",
+  "url": "https://tdmu.edu.vn/tin-tuc/tin-dao-tao/diem-trung-tuyen-theo-phuong-thuc-xet-ket-qua-tot-nghiep-thpt-nam-2024",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_bf47ae4931": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Đại học Tiền Giang",
+  "url": "https://tgu.edu.vn/dept/topic/?7575",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_d50eeb17ed": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Công nghệ Bưu chính Viễn thông (phía Bắc)",
+  "url": "https://tuyensinh.ptit.edu.vn/gioi-thieu/xem-diem-cac-nam-truoc/diem-trung-tuyen-2022/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_c808a4ea92": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Công nghệ Bưu chính Viễn thông (phía Bắc)",
+  "url": "https://tuyensinh.ptit.edu.vn/gioi-thieu/xem-diem-cac-nam-truoc/diem-trung-tuyen-2023/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_a6f210245f": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Công nghệ Bưu chính Viễn thông (phía Bắc)",
+  "url": "https://tuyensinh.ptit.edu.vn/gioi-thieu/xem-diem-cac-nam-truoc/diem-trung-tuyen-2024/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_e9f7d37b40": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Ngân hàng",
+  "url": "https://hvnh.edu.vn/hvnh/vi/thong-tin-tuyen-sinh/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2024-2459.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_f1fc663a61": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Nông nghiệp Việt Nam",
+  "url": "https://file.vnua.edu.vn/data/0/documents/2024/09/25/host/de-an-ts-2024-dieu-chinh-final.pdf",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_b31d9d8feb": {
+  "title": "Điểm chuẩn (file chinh_thuc_2021_2024.csv)",
+  "publisher": "Học viện Nông nghiệp Việt Nam",
+  "url": "https://vnua.edu.vn/thong-bao/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-xet-tuyen-theo-ket-qua-thi-tot-nghiep-thpt-nam-2024-56411",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_fc3a3787f4": {
+  "title": "Điểm chuẩn (file vietnamnet_2021_2024.csv)",
+  "publisher": "VietNamNet",
+  "url": "https://vietnamnet.vn/giao-duc/diem-thi/tra-cuu-diem-chuan-cd-dh-2021/nganh",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_f477af16d4": {
+  "title": "Điểm chuẩn (file vietnamnet_2021_2024.csv)",
+  "publisher": "VietNamNet",
+  "url": "https://vietnamnet.vn/giao-duc/diem-thi/tra-cuu-diem-chuan-cd-dh-2023/nganh",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_0c60107a26": {
+  "title": "Điểm chuẩn (file vietnamnet_2021_2024.csv)",
+  "publisher": "VietNamNet",
+  "url": "https://vietnamnet.vn/giao-duc/diem-thi/tra-cuu-diem-chuan-cd-dh-2024/nganh",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_391cf88bdc": {
+  "title": "Điểm chuẩn (file vietnamnet_2021_2024.csv)",
+  "publisher": "VietNamNet",
+  "url": "https://vietnamnet.vn/giao-duc/diem-thi/tra-cuu-diem-chuan-cd-dh-2022/nganh",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
  },
  "src_936b527131": {
   "title": "Điểm chuẩn (file vnexpress_2025_2026.csv)",
@@ -2185,6 +2545,132 @@
   "url": "https://diemthi.vnexpress.net/tra-cuu-dai-hoc/vien-nghien-cuu-va-dao-tao-viet-anh-dai-hoc-da-nang-476",
   "tier": "B",
   "retrieved_at": "2026-10-22",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_719a94f147": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/phan-hieu-dai-hoc-thai-nguyen-tai-lao-cai.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_46faab79e3": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-ba-ria-vung-tau.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_6e085d5461": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-chu-van-an.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_05867bbe6a": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-cong-nghiep-quang-ninh.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_45196579a6": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-hai-phong.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_7b29a23c81": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "Đại học Kinh tế Quốc dân",
+  "url": "https://neu.edu.vn/thong-bao-diem-trung-tuyen-dai-hoc-chinh-quy-nam-2025-cua-dai-hoc-kinh-te-quoc-dan/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_2c53a67ee8": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "Đại học Kinh tế Quốc dân",
+  "url": "https://neu.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026-cua-dai-hoc-kinh-te-quoc-dan/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_64c3de824a": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "Đại học Kinh tế Quốc dân",
+  "url": "https://neu.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2022-phuong-thuc-xet-tuyen-theo-ket-qua-thi-tn-thpt-nam-2022/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_758a8a575d": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "Đại học Kinh tế Quốc dân",
+  "url": "https://neu.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2023-phuong-thuc-xet-tuyen-theo-ket-qua-thi-tn-thpt-nam-2023/",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_e5f1b258a5": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "Đại học Kinh tế Quốc dân",
+  "url": "https://saa.neu.edu.vn/thong-bao-diem-chuan-trung-tuyen-vao-dai-hoc-chinh-quy-theo-phuong-thuc-xet-tuyen-dua-vao-diem-thi-tn-thpt-nam-2024.html",
+  "tier": "A",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": true
+ },
+ "src_7e681bb7fc": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-su-pham-tp-ho-chi-minh.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_1ac8c52ba2": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-thanh-dong.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_dac11a3502": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-tai-chinh-marketing.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
+  "extraction": "manual",
+  "verified": false
+ },
+ "src_51e93bf54a": {
+  "title": "Điểm chuẩn (file z_truong_bo_sung_2021_2026.csv)",
+  "publisher": "VietJack (thông báo của trường)",
+  "url": "https://vietjack.com/diem-chuan-dai-hoc/dai-hoc-tai-nguyen-va-moi-truong-tp-hcm.jsp",
+  "tier": "B",
+  "retrieved_at": "2026-12-29",
   "extraction": "manual",
   "verified": false
  }

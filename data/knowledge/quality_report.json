@@ -1,24 +1,28 @@
 {
- "built_at": "2026-10-22",
- "schools": 252,
- "programs": 6872,
+ "built_at": "2026-12-29",
+ "schools": 262,
+ "programs": 7174,
  "programs_with_tuition": 1228,
- "programs_with_crosswalk": 6759,
+ "programs_with_crosswalk": 7041,
  "crosswalk_fit": {
-  "weak": 1445,
-  "strong": 2160,
-  "approx": 2948,
-  "none": 206,
-  "missing": 113
+  "weak": 1513,
+  "strong": 2252,
+  "approx": 3069,
+  "none": 207,
+  "missing": 133
  },
  "crosswalk_review_status": "reviewed_20261021_HoangLe_NguyenLe",
  "crosswalk_errors": [],
- "programs_floor_score": 1466,
+ "programs_floor_score": 1543,
  "years_covered": [
+  2021,
+  2022,
+  2023,
+  2024,
   2025,
   2026
  ],
- "programs_with_multi_year_history": 4116,
+ "programs_with_multi_year_history": 5250,
  "methods_covered": [
   "THPT"
  ],
@@ -28,7 +32,7 @@
   "duplicate_row": 2922,
   "missing_school_or_code": 154,
   "conflicting_cutoff_same_program": 13,
-  "no_crosswalk": 113
+  "no_crosswalk": 133
  },
  "issues_sample": [
   {
@@ -233,8 +237,8 @@
   }
  ],
  "top_provinces": {
-  "Hà Nội": 89,
-  "TP HCM": 40,
+  "Hà Nội": 90,
+  "TP HCM": 43,
   "Huế": 17,
   "Đà Nẵng": 12,
   "Thái Nguyên": 9,
@@ -242,13 +246,13 @@
   "Bình Dương": 6,
   "Khánh Hòa": 6,
   "Cần Thơ": 6,
-  "Nghệ An": 4
+  "Hải Phòng": 5
  },
  "known_gaps": [
-  "Chỉ có 1 năm điểm chuẩn (2025) và 1 phương thức (điểm thi THPT): chưa đủ cho mô hình xác suất trúng tuyển",
-  "Thiếu nhiều trường lớn: HUST, NEU, FTU Hà Nội, UEH, HCMUT, HCMUS, ĐHQG HN, HMU, UMP, ĐH Cần Thơ, TDTU...",
+  "Điểm chuẩn 2021–2024 có ở khoảng 230 trường nhưng không đủ mọi năm; 40 trường lấy từ thông báo chính thức, phần còn lại từ VietNamNet. Chỉ có phương thức điểm thi THPT",
+  "Chưa có ĐH Bách khoa TP.HCM (thang 100) và ĐH Giao thông Vận tải TP.HCM (thang 1200) vì không quy đổi được về thang 30; ĐH Kinh Bắc và ĐH Công nghệ Đông Á chưa có điểm chuẩn 2025-2026",
   "Học phí chỉ có ở một phần nhỏ chương trình và chưa rõ đơn vị (năm hay học kỳ)",
   "Chưa có tỷ lệ sinh viên có việc làm theo ngành/trường",
-  "Nguồn bảng điểm chuẩn chưa được đối chiếu với thông báo chính thức của trường"
+  "Phần lớn điểm chuẩn lấy từ báo chí, chưa đối chiếu từng dòng với thông báo của trường"
  ]
 }

@@ -889,41 +889,12 @@ const extractHolisticStudentContext = (data = {}) => {
   const fullText = `${decision} ${otherFactors} ${educationLevel} ${clarifications}`.trim();
   const norm = toVietnameseAscii(fullText);
 
-  // 1. Detect Academic / Career Stage (Use norm to avoid ASCII boundary issues with Vietnamese accents)
-  let stage = 'DAI_HOC_DAI_CUONG'; // default balanced stage
-  let stageLabel = 'Đại học / Chuyên nghiệp';
-
-  if ((/(du hoc|hoc bong|ielts|toefl|dinh cu|nuoc ngoai)/i.test(norm) || /\bSAT\b/.test(fullText))) {
-    stage = 'DU_HOC_QUOC_TE';
-    stageLabel = 'Định hướng Du học & Học bổng Quốc tế';
-  } else if (/(thac si|master|sau dai hoc|cao hoc|nghien cuu sinh|postgraduate|phd|hoc len cao|luan van)/i.test(norm)) {
-    stage = 'THAC_SI_NGHIEN_CUU';
-    stageLabel = 'Sinh viên định hướng Thạc sĩ & Nghiên cứu Sau đại học';
-  } else if (/(lop 10|lop 11|chon to hop|to hop khtn|to hop khxh)/i.test(norm) && !/(dai hoc|sinh vien|nam \d|tot nghiep)/i.test(norm)) {
-    stage = 'THPT_CHON_TO_HOP';
-    stageLabel = 'Học sinh THPT (Lớp 10-11: Chọn tổ hợp & Định hướng sớm)';
-  } else if (/(lop 12|on thi|tot nghiep thpt|thi dai hoc|nguyen vong|xet tuyen|dgnl|dgtd)/i.test(norm) || (/(thpt|cap 3)/i.test(norm) && /(dai hoc|nganh|truong)/i.test(norm))) {
-    stage = 'THPT_ON_THI_DAI_HOC';
-    stageLabel = 'Học sinh THPT Lớp 12 (Ôn thi tốt nghiệp & Xét tuyển Đại học)';
-  } else if (/(khoi nghiep|startup|freelance|freelancer|\btu do\b|kinh doanh rieng|mo quan|mo studio|agency)/i.test(norm)) {
-    stage = 'KHOI_NGHIEP_FREELANCE';
-    stageLabel = 'Khởi nghiệp, Freelancer & Xây dựng sự nghiệp độc lập';
-  } else if (/(song bang|song nganh|chuyen nganh 2|chuyen sang nganh|muon chuyen nganh|doi nganh|hoc them bang|van bang 2)/i.test(norm)) {
-    stage = 'CHUYEN_NGANH_SONG_BANG';
-    stageLabel = 'Người học Song bằng / Chuyển hướng chuyên ngành';
-  } else if (/(moi ra truong|da ra truong|vua ra truong|da tot nghiep|vua tot nghiep|tot nghiep[\s\w]{0,30}bang|co duoc cong viec|dang lam viec|dang di lam|da di lam|muc luong \d+|luong \d+\s*(trieu|tr)|chuyen nghe|career change|nhay viec|doi viec)/i.test(norm) && !/\b(sap ra truong|chua ra truong|khi ra truong|sau khi ra truong|so ra truong|nam [1234]|nam nhat|nam hai|nam ba|nam tu|nam cuoi)\b/i.test(norm)) {
-    stage = 'CHUYEN_NGANH_DI_LAM';
-    stageLabel = 'Đã tốt nghiệp / Đi làm & Chuyển đổi nghề nghiệp';
-  } else if (/(nam 3|nam 4|nam cuoi|thuc tap|khoa luan|do an tot nghiep|ra truong)/i.test(norm) && !/\bnam (1|2|nhat|hai)\b/i.test(norm)) {
-    stage = 'DAI_HOC_CHUYEN_NGANH_THUC_TAP';
-    stageLabel = 'Sinh viên Chuyên ngành & Năm cuối (Thực tập, Đồ án & Chuẩn bị việc làm)';
-  } else if (/(nam 1|nam 2|nam nhat|nam hai|dai cuong|tan sinh vien)/i.test(norm)) {
-    stage = 'DAI_HOC_DAI_CUONG';
-    stageLabel = 'Sinh viên Đại cương (Năm 1-2: Xây dựng nền tảng & Hội nhập)';
-  } else if (/(di lam|chuyen nghe|career change|junior|fresher|tim viec)/i.test(norm)) {
-    stage = 'CHUYEN_NGANH_DI_LAM';
-    stageLabel = 'Giai đoạn Đi làm & Phát triển nghề nghiệp chuyên sâu';
-  }
+  // 1. Giai đoạn học: dùng chung Intent Profile (services/intentProfile.js) cho toàn hệ thống.
+  //    Không nhận ra giai đoạn thì vẫn trả mã mặc định cho bộ tính toán nhưng stageKnown = false
+  //    (câu hỏi làm rõ sẽ hỏi lại, prompt được dặn không khẳng định giai đoạn).
+  const intent = require('./intentProfile').buildIntent(data);
+  const stage = intent.stage;
+  const stageLabel = intent.stageLabel;
 
   // 2. Clean primaryGoal
   let primaryGoal = decision ? decision.split('\n')[0].replace(/\.{2,}$/, '').trim() : 'Phát triển sự nghiệp và học tập';
@@ -939,6 +910,8 @@ const extractHolisticStudentContext = (data = {}) => {
   return {
     stage,
     stageLabel,
+    stageKnown: intent.stageKnown,
+    intent,
     primaryGoal,
     targetSchool,
     fullText,
@@ -1965,41 +1938,37 @@ const analyzeInputReadiness = async (data) => {
   const isIncomplete = isHangingEllipsis || isHangingToken || isDanglingPreposition || isTooShort;
 
   // ============================================================
-  // GIAI ĐOẠN 3: KIỂM TRA ĐỘ ĐẦY ĐỦ VÀ CỤ THỂ (Specificity & Detail Anchor Check)
-  // Một câu được coi là ĐỦ CHI TIẾT ("ready") khi:
-  // 1. KHÔNG bị ngắt quãng hoặc bỏ dở (not incomplete)
-  // 2. Độ dài >= 20 ký tự
-  // 3. Có ít nhất một mỏ neo thông tin cụ thể:
-  //    - Có tên trường đại học / học viện cụ thể (Bách Khoa, Y Hà Nội, NEU, FPT, FTU, UEH...)
-  //    - HOẶC có mức điểm thi / học lực / tài chính cụ thể (27 điểm, khối B, học phí, học bổng...)
-  //    - HOẶC người dùng đã qua bước làm rõ và bổ sung ngữ cảnh ([THÔNG TIN BỔ SUNG TỪ NGƯỜI DÙNG])
+  // GIAI ĐOẠN 2: CHỈ HỎI KHI THIẾU THÔNG TIN QUAN TRỌNG (Intent Profile, < 2 ms, không gọi AI)
+  // - Đã trả lời làm rõ rồi: không hỏi lại (tránh vòng lặp).
+  // - Intent Profile liệt kê thông tin bắt buộc còn thiếu (giai đoạn học, năm học, ngành đích, viết tắt mơ hồ):
+  //   hỏi tối đa 2 câu. Không thiếu gì: chạy luôn, phần giả định được nói rõ ở đầu kết quả.
+  // Xem services/intentProfile.js và services/clarificationService.js
   // ============================================================
-  // Có tên trường cụ thể: "Đại học/ĐH/Học viện/Trường" + tên viết hoa, tên riêng phổ biến, hoặc viết tắt.
-  // Không tính "ngân hàng", "sư phạm", "y dược" đứng một mình (đó là tên ngành) hay "sinh viên đại học" (không có tên trường).
-  const hasSchool = /(Đại học|ĐH|Học viện|Trường|đại học|học viện|trường)\s+(?!(năm|nào|gì|công lập|tư)(?=[\s,.;!?]|$))[A-ZĐÀ-Ỹ]/.test(decision) ||
-    /(bách khoa|kinh tế quốc dân|ngoại thương|y hà nội|y dược tp|phenikaa|hutech|tôn đức thắng|vinuni|phạm ngọc thạch|duy tân|văn lang|hoa sen|nguyễn tất thành)/i.test(decision) ||
-    /\b(FPT|NEU|FTU|UEH|HUST|VNU|UIT|RMIT|HCMUT|UEL|USSH|HUCE|PTIT|DUT|HCMUS)\b/i.test(decision);
-  const hasScoreOrBudget = /(điểm|diem|khối [a-d][0-9]*|khoi [a-d][0-9]*|ielts|học bổng|hoc bong|học phí|hoc phi|triệu\/tháng|triệu\/năm|tự lập|du học|nội trú|chuyên khoa)/i.test(decision);
   const isAlreadyEnriched = Boolean(
     data.clarifications?.length ||
     decision.includes('[THÔNG TIN BỔ SUNG TỪ NGƯỜI DÙNG]') ||
     (data.otherFactors && data.otherFactors.trim().length > 10)
   );
-
-  if (!isIncomplete && (hasSchool || hasScoreOrBudget || isAlreadyEnriched) && decision.length >= 20) {
-    console.log(`[AI Pre-check] ⚡ Input is fully detailed & specific: "${decision.substring(0, 50)}..." (${decision.length} chars)`);
-    return { status: 'ready', questions: [], modelUsed: 'semantic-readiness-engine' };
+  if (isAlreadyEnriched && !isIncomplete) {
+    return { status: 'ready', questions: [], modelUsed: 'intent-profile' };
   }
 
-  // ============================================================
-  // GIAI ĐOẠN 4: CÂU HỎI LÀM RÕ THEO GIAI ĐOẠN HỌC + NGÀNH ĐÍCH (< 1 ms, không gọi AI)
-  // Xem services/clarificationService.js
-  // ============================================================
-  const student = extractHolisticStudentContext({ decision });
+  const student = extractHolisticStudentContext({ decision, expectedScore: data.expectedScore });
+  const questions = buildClarificationQuestions(decision, student, { expectedScore: data.expectedScore, programId: data.programId });
+  if (isIncomplete && !questions.length) {
+    // Câu bị bỏ dở / quá ngắn: hỏi điều cốt lõi nhất còn thiếu
+    questions.push(student.intent?.stageKnown
+      ? { question: 'Em đang cân nhắc nhóm ngành nào?', options: ['Kinh tế - Kinh doanh', 'Kỹ thuật - Công nghệ thông tin', 'Y - Dược - Sức khỏe', 'Xã hội - Ngôn ngữ - Luật - Sư phạm'] }
+      : { question: 'Em đang ở giai đoạn nào?', options: ['Học sinh lớp 10-11', 'Học sinh lớp 12', 'Sinh viên đại học/cao đẳng', 'Đã đi làm, muốn đổi hướng'] });
+  }
+  if (!questions.length) {
+    return { status: 'ready', questions: [], understanding: student.intent?.understanding, modelUsed: 'intent-profile' };
+  }
   return {
     status: 'needs_clarification',
-    questions: buildClarificationQuestions(decision, student),
-    modelUsed: 'stage-domain-clarifier'
+    questions: questions.slice(0, 2),
+    understanding: student.intent?.understanding,
+    modelUsed: 'intent-profile'
   };
 };
 

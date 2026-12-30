@@ -35,7 +35,7 @@ router.get('/methodology', (req, res) => {
     } : null,
     admitModel: (() => {
       const p = admitModelService.params;
-      return { version: p.version, calibrated: !!p.calibrated, sigmaGlobal: p.sigmaGlobal, weightLast: p.weightLast, backtests: p.backtests || [], note: p.note || null };
+      return p ? { version: p.version, calibrated: !!p.calibrated, seriesUsed: p.seriesUsed, years: p.years, backtests: p.backtests || [], note: p.note || null } : null;
     })()
   });
 });

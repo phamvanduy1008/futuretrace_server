@@ -20,6 +20,9 @@ const simulationSchema = new mongoose.Schema({
   },
   // Fact Sheet có nguồn dùng cho lượt mô phỏng (Knowledge Layer v2), để UI hiển thị trích dẫn
   facts: { type: mongoose.Schema.Types.Mixed },
+  // Intent Profile: câu "hệ thống hiểu" + ý định đã nhận diện (để người dùng thấy và sửa nếu sai)
+  understanding: { type: String },
+  intent: { type: mongoose.Schema.Types.Mixed },
   program: { type: mongoose.Schema.Types.Mixed },
   status: { type: String, enum: ['queued', 'processing', 'completed', 'failed'], default: 'queued' },
   selected_scenario_id: { type: mongoose.Schema.Types.ObjectId, ref: 'SimulationScenario' },
