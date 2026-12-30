@@ -32,8 +32,10 @@ LORA_ADAPTERS = {
     SERVED_MODEL_NAME: "/weights/futuretrace-qwen-v3/lora",     # mô phỏng 3 kịch bản (v3)
     "premium": "/weights/futuretrace-premium-v1/lora",           # lộ trình chuyên sâu (khởi đầu từ adapter mô phỏng)
 }
-GPU = os.environ.get("FT_GPU", "L4")              # L4 24GB: dư cho student 4B fp16
-SCALEDOWN_SECONDS = 5 * 60                        # khớp MODAL_SCALEDOWN_MS ở backend
+# Thứ tự ưu tiên GPU: Modal thử L4 trước (rẻ nhất), hết máy L4 thì dùng A10G (cùng 24GB, hỗ trợ bf16).
+# Đổi bằng biến môi trường lúc deploy, vd FT_GPU=L4 (chỉ L4) hoặc FT_GPU=L4,A10G,L40S.
+GPU = [g.strip() for g in os.environ.get("FT_GPU", "L4,A10G").split(",") if g.strip()]
+SCALEDOWN_SECONDS = 20 * 60                        # khớp MODAL_SCALEDOWN_MS ở backend
 MAX_MODEL_LEN = 8192                              # v3: mỗi phần ~3k token prompt + <=1,4k đầu ra
 VLLM_PORT = 8000
 
@@ -63,7 +65,7 @@ app = modal.App(APP_NAME)
 
 @app.function(
     image=image,
-    gpu=GPU,
+    gpu=GPU if len(GPU) > 1 else GPU[0],
     scaledown_window=SCALEDOWN_SECONDS,
     timeout=24 * 60 * 60,                # web_server: không để container bị thu hồi giữa lúc đang phục vụ (tự tắt khi rảnh vẫn theo scaledown_window)
     volumes={"/weights": weights, "/root/.cache/vllm": vllm_cache, "/cache": compile_cache, "/root/.cache/huggingface": hf_cache},

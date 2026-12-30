@@ -34,7 +34,8 @@ const prepare = (input = {}) => {
     stage: student.stage,
     decisionText: `${decision} ${cleanData.otherFactors || ''}`,
     regionKey: detectRegionKey(`${cleanData.location || ''} ${decision}`),
-    expectedScore: cleanData.expectedScore
+    expectedScore: cleanData.expectedScore,
+    intent: student.intent
   });
   // Kiến thức định tính theo nhóm ngành của crosswalk, không đoán theo từ khóa trong câu (tên trường chứa "Kinh tế"
   // từng kéo ngành Marketing sang kiến thức tài chính)
@@ -78,6 +79,7 @@ const prepare = (input = {}) => {
  * @returns {{json, raw: object, gens: object[], unknownSlots: string[]}}
  */
 const generateSections = async (prep, { signal, order, onSection } = {}) => {
+  const group = Symbol('simulation'); // 4 lời gọi song song = 1 yêu cầu với circuit breaker
   const gens = await Promise.all(task.SECTIONS.map(async (section) => {
     const gen = await llmGateway.generate({
       system: prep.sectionSystem,
@@ -86,7 +88,9 @@ const generateSections = async (prep, { signal, order, onSection } = {}) => {
       maxTokens: section === 'overview' ? 900 : 1400,
       temperature: 0.35,
       signal,
-      order
+      order,
+      group,
+      preferModal: true
     });
     onSection?.(section, gen);
     return { section, gen };
@@ -108,8 +112,20 @@ const generateSections = async (prep, { signal, order, onSection } = {}) => {
   return { json, raw, gens: gens.map(g => g.gen), unknownSlots };
 };
 
+/** Phần Intent Profile gửi cho giao diện (không gửi chuỗi chuẩn hóa nội bộ) */
+const publicIntent = (intent) => (intent ? {
+  stage: intent.stage,
+  stageKnown: intent.stageKnown,
+  questionType: intent.questionType,
+  currentMajor: intent.currentMajor?.name || null,
+  targetMajor: intent.targetMajor?.name || null,
+  alternatives: (intent.alternatives || []).map(a => a.name)
+} : null);
+
 /** Số liệu hiển thị ngay (trước khi LLM viết xong): đủ để UI dựng thẻ số liệu + trích nguồn */
 const factsPayload = (prep) => ({
+  understanding: prep.student?.intent?.understanding || null,
+  intent: publicIntent(prep.student?.intent),
   facts: prep.factSheet.facts,
   program: prep.factSheet.program,
   occupation: prep.factSheet.occupation,
@@ -200,6 +216,8 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
     result.scenarios = stripFactCitations(result.scenarios);
     const main = out.gens[0];
     result.isEnterprise = false;
+    result.understanding = prep.student?.intent?.understanding || null;
+    result.intent = publicIntent(prep.student?.intent);
     result.facts = prep.factSheet.facts;
     result.program = prep.factSheet.program;
     result.modelUsed = main.model;
@@ -244,6 +262,8 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
   result.scenarios = stripFactCitations(result.scenarios);
 
   result.isEnterprise = false;
+  result.understanding = prep.student?.intent?.understanding || null;
+  result.intent = publicIntent(prep.student?.intent);
   result.facts = prep.factSheet.facts;
   result.program = prep.factSheet.program;
   result.modelUsed = gen.model;
@@ -263,4 +283,4 @@ const run = async (input, { onFacts, onToken, onReset, onPartial, signal, order 
   return { result, prep, raw: gen };
 };
 
-module.exports = { prepare, run, generateSections, factsPayload, measureAiCoverage, toLegacyShape };
+module.exports = { prepare, run, generateSections, factsPayload, publicIntent, measureAiCoverage, toLegacyShape };

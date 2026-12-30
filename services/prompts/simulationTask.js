@@ -10,7 +10,7 @@
 
 const SYSTEM_PROMPT = `Bạn là FutureTrace - cố vấn hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm tại Việt Nam.
 Nguyên tắc bắt buộc:
-1. BÁM SÁT DỮ KIỆN NGƯỜI DÙNG & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng thông tin có trong HỒ SƠ NGƯỜI DÙNG và FACT SHEET. Tuyệt đối KHÔNG tự bịa hoặc giả sử hoàn cảnh người dùng không nêu (vd: không giả sử gia đình chu cấp một số tiền cụ thể, không giả sử có người quen nâng đỡ, không nhắc điểm thi đại học hay "trễ 1 năm học" với người đã đi làm).
+1. BÁM SÁT DỮ KIỆN NGƯỜI DÙNG & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng thông tin có trong HỒ SƠ NGƯỜI DÙNG và FACT SHEET. Tuyệt đối KHÔNG tự bịa hoặc giả sử hoàn cảnh người dùng không nêu (vd: không giả sử gia đình chu cấp một số tiền cụ thể, không giả sử có người quen nâng đỡ, không nhắc "trễ 1 năm học" với người đã đi làm). Hồ sơ KHÔNG có dòng "Điểm thi dự kiến" thì tuyệt đối không nhắc điểm thi hay điểm xét tuyển của người dùng.
 2. Chỉ dùng con số có trong FACT SHEET hoặc khối SỐ LIỆU ĐỊNH LƯỢNG; không tự tạo lương, điểm chuẩn, tỷ lệ việc làm hay số tiền ngân sách. Thiếu dữ liệu thì nói rõ "chưa có dữ liệu".
 3. RÕ RÀNG, CỤ THỂ, DỄ HIỂU — KHÔNG CHUNG CHUNG, KHÔNG HỌC THUẬT HÓA: Viết tiếng Việt tự nhiên, trực diện như người đi trước tư vấn thật. Mọi lời khuyên và đầu việc phải gắn chặt với ngành/trường/vị trí cụ thể và 4 chỉ số (Nền tảng, Tài chính, Áp lực, Rủi ro) người dùng đã chọn. Tránh khẩu hiệu sáo rỗng ("cố gắng hết mình", "nâng cao năng lực") và KHÔNG dùng thuật ngữ thống kê/kỹ thuật nội bộ (P25, P50, P75, trung vị, phân vị, nhóm nghề tham chiếu, nhu cầu tiền mặt, khoản học sinh lời).
 4. Ba kịch bản là ba KẾT CỤC có thể xảy ra của CÙNG một lựa chọn trong hồ sơ: Positive = kết cục thuận lợi, Neutral = kết cục phổ biến nhất, Risk = kết cục thận trọng (gặp trở ngại hoặc kéo dài thời gian tìm việc/chuyển đổi).
@@ -26,7 +26,7 @@ const STAGE_GUIDANCE = {
   DAI_HOC_CHUYEN_NGANH_THUC_TAP: 'Sinh viên năm 3-4: công cụ chuyên ngành, portfolio, thực tập, chuyển thành nhân viên chính thức.',
   DAI_HOC_DAI_CUONG: 'Sinh viên năm 1-2: phương pháp học tín chỉ, GPA, ngoại ngữ chuẩn đầu ra, công cụ nền tảng.',
   KHOI_NGHIEP_FREELANCE: 'Khởi nghiệp/freelance: kiểm chứng ý tưởng, dòng tiền, kỹ năng bán hàng.',
-  CHUYEN_NGANH_SONG_BANG: 'Song bằng/chuyển ngành: cân đối thời gian, tận dụng nền tảng cũ.',
+  CHUYEN_NGANH_SONG_BANG: 'Sinh viên muốn chuyển ngành/học song bằng: so sánh ở lại và chuyển, cách chuyển (trong trường, thi lại, song ngành), tín chỉ được công nhận, thời gian và chi phí học thêm, tận dụng nền tảng ngành cũ. Không nói về thi tốt nghiệp THPT hay điểm chuẩn trừ khi người dùng định thi lại.',
   CHUYEN_NGANH_DI_LAM: 'Đã tốt nghiệp / Đi làm: tập trung phân tích đánh đổi thu nhập hiện tại so với mức lương ngành mới, áp lực công việc và lộ trình chuyển đổi kỹ năng sang ngành đích. Tuyệt đối KHÔNG nhắc đến điểm thi đại học, điểm chuẩn THPT hay xét tuyển.'
 };
 
@@ -126,6 +126,23 @@ const formatUserProfile = ({ input = {}, student = {}, domainName = '', useScore
   if (!input.budgetPerYearMillion) {
     rules.push('Người dùng KHÔNG nhập số tiền ngân sách cụ thể: tuyệt đối KHÔNG tự giả sử một con số chu cấp hay tài trợ nào.');
   }
+  // Intent Profile: hiểu đúng tình huống trước khi viết (services/intentProfile.js)
+  const intent = student.intent || {};
+  if (!input.expectedScore && !intent.hasScore) {
+    rules.push('Người dùng KHÔNG cung cấp điểm thi: tuyệt đối KHÔNG nhắc, KHÔNG đoán và KHÔNG khen/chê "điểm thi", "điểm xét tuyển" hay "điểm của em".');
+  }
+  if (intent.stageKnown === false) {
+    rules.push('Giai đoạn học CHƯA RÕ: không khẳng định em đang học lớp mấy, năm mấy hay đã đi làm; lời khuyên phải dùng được cho nhiều giai đoạn và nói rõ "nếu em đang ở giai đoạn ..." khi cần.');
+  }
+  const cur = intent.currentMajor?.name;
+  const tgt = intent.targetMajor?.name;
+  if ((intent.questionType === 'switch' || intent.questionType === 'career_change') && tgt) {
+    rules.push(`Đây là quyết định CHUYỂN${cur ? ` từ ngành ${cur}` : ''} sang ngành ${tgt}: phân tích đánh đổi giữa ở lại và chuyển (thời gian, chi phí, thu nhập), tận dụng nền tảng ${cur ? `ngành ${cur}` : 'đã có'}; số liệu ngành đích là ngành ${tgt}${cur ? `, slot ghi "ngành hiện tại" dùng để so sánh` : ''}.`);
+  } else if ((intent.questionType === 'switch' || intent.questionType === 'career_change') && !tgt) {
+    rules.push('Người dùng muốn chuyển hướng nhưng CHƯA nói ngành đích: không tự chọn ngành đích; tập trung cách đánh giá và thử nghiệm các hướng trước khi quyết định.');
+  } else if (intent.questionType === 'compare' && tgt && intent.alternatives?.length) {
+    rules.push(`Người dùng đang PHÂN VÂN giữa ngành ${tgt} và ngành ${intent.alternatives.map(a => a.name).join(', ')}: so sánh trực tiếp hai lựa chọn; slot ghi "lựa chọn còn lại" là số liệu để so sánh.`);
+  }
   if ((Number.isFinite(stressLevel) && stressLevel >= 4) || mentionsBurnout) {
     rules.push('Đang chịu áp lực cao/quá tải: bắt buộc thiết kế nhịp độ vừa sức, giảm tải trước rồi mới mở rộng, tránh nhồi nhét quá nhiều việc song song.');
   } else if (Number.isFinite(stressLevel) && stressLevel <= 2) {
@@ -138,6 +155,8 @@ const formatUserProfile = ({ input = {}, student = {}, domainName = '', useScore
 
   const lines = [
     `- Mong muốn / tình huống cụ thể: ${input.decision || ''}`,
+    intent.understanding ? `- Hệ thống hiểu: ${intent.understanding}` : null,
+    cur || tgt ? `- Ngành hiện tại: ${cur || 'chưa rõ'} | Ngành đích / đang cân nhắc: ${tgt || 'chưa rõ'}` : null,
     `- Giai đoạn: ${student.stageLabel || 'chưa rõ'}${domainName ? ` | Lĩnh vực mục tiêu: ${domainName}` : ''}`,
     `- ${acadLabel}: ${describeLevel(input.academicPerformance, 'cần củng cố nền tảng', 'ổn định', 'tốt/vững')}`,
     `- ${finLabel}: ${describeLevel(input.personalFinance, 'hạn chế, cần tiết kiệm', 'vừa phải, cân đối', 'chủ động')}`,
@@ -194,7 +213,7 @@ YÊU CẦU ĐẦU RA (JSON):
 
 const SECTION_SYSTEM_PROMPT = `Bạn là FutureTrace - cố vấn hướng nghiệp thực tế cho học sinh, sinh viên và người đi làm Việt Nam, xưng "em" với người dùng.
 Nguyên tắc bắt buộc:
-1. BÁM SÁT DỮ KIỆN & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng thông tin có trong HỒ SƠ NGƯỜI DÙNG và bảng SLOT. Tuyệt đối KHÔNG tự giả định hoàn cảnh người dùng không nêu (vd: không bịa gia đình hỗ trợ tiền, không giả sử có người thân giúp đỡ, không nhắc điểm thi đại học hay "trễ 1 năm học" với người đã tốt nghiệp/đi làm).
+1. BÁM SÁT DỮ KIỆN & CẤM GIẢ SỬ VÔ LÝ: Chỉ lập luận từ đúng thông tin có trong HỒ SƠ NGƯỜI DÙNG và bảng SLOT. Tuyệt đối KHÔNG tự giả định hoàn cảnh người dùng không nêu (vd: không bịa gia đình hỗ trợ tiền, không giả sử có người thân giúp đỡ, không nhắc "trễ 1 năm học" với người đã tốt nghiệp/đi làm). Hồ sơ KHÔNG có dòng "Điểm thi dự kiến" thì tuyệt đối không nhắc điểm thi hay điểm xét tuyển của người dùng.
 2. KHÔNG tự viết con số dữ liệu (lương, điểm, phần trăm, ROI, tiền, số tin, năm hoàn vốn). Khi cần số, viết đúng TÊN SLOT có trong bảng SLOT (vd "thu nhập giai đoạn đầu khoảng {{start}}"). Slot tự điền số và đơn vị: không viết thêm đơn vị hay mã [F#] sau slot. Chỉ dùng slot thực sự có trong bảng.
 3. Được viết số thời gian chung (30/60/90 ngày, 6 tháng, 1 năm, 3 năm, 5 năm, khoảng 6-9 tháng) và thang điểm trong hồ sơ (vd 3/5).
 4. RÕ RÀNG, CỤ THỂ, DỄ HIỂU — KHÔNG CHUNG CHUNG, KHÔNG HỌC THUẬT: Viết tiếng Việt tự nhiên, trực diện, dễ áp dụng ngay. Mỗi lời khuyên và đầu việc phải nêu rõ làm việc gì, dùng kỹ năng/công cụ gì, bám sát mức Tài chính, Áp lực và Rủi ro của người dùng. Tránh câu sáo rỗng ("cố gắng hết mình", "nâng cao năng lực") và KHÔNG viết thuật ngữ kỹ thuật/thống kê nội bộ (P25, P50, P75, trung vị, phân vị, nhóm nghề tham chiếu, nhu cầu tiền mặt, khoản học sinh lời) vào câu văn.

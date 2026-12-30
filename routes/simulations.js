@@ -16,11 +16,12 @@ const SIMULATION_COST = 80;
 // POST /api/simulations/pre-check - Check if input is detailed enough
 router.post('/pre-check', auth, async (req, res) => {
   try {
-    const { decision } = req.body;
+    const { decision, expectedScore, programId } = req.body;
     if (!decision || !decision.trim()) {
       return res.status(400).json({ message: 'Vui lòng nhập quyết định cần phân tích.' });
     }
-    const result = await analyzeInputReadiness({ decision });
+    // Điểm dự kiến / chương trình chọn trên form: đã có thì không hỏi lại
+    const result = await analyzeInputReadiness({ decision, expectedScore, programId });
     res.json(result);
   } catch (error) {
     console.error('Pre-check error:', error);
@@ -90,6 +91,8 @@ const persistSimulationResult = async ({ userId, simulation, aiResult, folderNam
   simulation.is_enterprise = aiResult.isEnterprise || false;
   simulation.timeline = aiResult.timeline;
   simulation.facts = aiResult.facts;
+  simulation.understanding = aiResult.understanding || undefined;
+  simulation.intent = aiResult.intent || undefined;
   simulation.program = aiResult.program;
   simulation.folder_name = folderName || `Nhóm kịch bản: ${decision.slice(0, 50)}`;
   await simulation.save();
@@ -138,6 +141,8 @@ const persistSimulationResult = async ({ userId, simulation, aiResult, folderNam
     simulationId: simulation._id,
     isEnterprise: aiResult.isEnterprise || false,
     summary: aiResult.summary,
+    understanding: aiResult.understanding || null,
+    intent: aiResult.intent || null,
     scenarios: savedScenarios,
     timeline: aiResult.timeline,
     facts: aiResult.facts || [],
@@ -549,6 +554,8 @@ router.get('/:id', auth, async (req, res) => {
       input: simulation.input,
       status: simulation.status,
       summary: simulation.summary,
+      understanding: simulation.understanding || null,
+      intent: simulation.intent || null,
       is_enterprise: simulation.is_enterprise,
       timeline: simulation.timeline,
       date: dateStr,

@@ -90,6 +90,21 @@ def load_legacy_aliases():
         return {norm_text(s["school_name"]): s.get("aliases", []) for s in json.load(f)}
 
 
+# Trường có tên trùng địa danh hoặc tên ngành ("ở Hải Phòng", "tài chính và marketing"): chỉ khớp khi câu có tên đầy đủ hoặc tên tắt.
+# Không dùng "NEU" vì bỏ dấu thì trùng với chữ "nếu".
+PHRASE_ALIASES = {
+    "dai-hoc-kinh-te-quoc-dan": ["ĐH Kinh tế Quốc dân", "Kinh tế Quốc dân", "KTQD"],
+    "dai-hoc-su-pham-tp-hcm": ["ĐH Sư phạm TP HCM", "Đại học Sư phạm Thành phố Hồ Chí Minh", "HCMUE"],
+    "dai-hoc-tai-chinh-marketing": ["ĐH Tài chính Marketing", "UFM"],
+    "dai-hoc-tai-nguyen-va-moi-truong-tp-hcm": ["ĐH Tài nguyên và Môi trường TP HCM", "HCMUNRE"],
+    "dai-hoc-hai-phong": ["ĐH Hải Phòng"],
+    "dai-hoc-ba-ria-vung-tau": ["ĐH Bà Rịa Vũng Tàu", "BVU"],
+    "dai-hoc-thanh-dong": ["ĐH Thành Đông"],
+    "dai-hoc-cong-nghiep-quang-ninh": ["ĐH Công nghiệp Quảng Ninh"],
+    "dai-hoc-chu-van-an": ["ĐH Chu Văn An", "Đại học Intracom"],
+    "phan-hieu-dai-hoc-thai-nguyen-tai-lao-cai": ["Đại học Thái Nguyên tại Lào Cai"],
+}
+
 CUTOFF_DIR = os.path.join(ROOT, "data_sources", "cutoffs")
 
 
@@ -158,10 +173,13 @@ def build_admissions(issues):
         if school_id not in schools:
             aliases = set(legacy_aliases.get(norm_text(school_name), []))
             aliases.add(school_name)
+            aliases.update(PHRASE_ALIASES.get(school_id, []))
             schools[school_id] = {
                 "id": school_id, "name": school_name, "province": str(r["province"] or "").strip(),
                 "aliases": sorted(aliases), "source_id": r["source_id"],
             }
+            if school_id in PHRASE_ALIASES:
+                schools[school_id]["phrase_only"] = True
 
         combos = sorted(set(COMBO.findall(str(r["subject_groups"]))))
         key = (school_id, raw_code, r["method"], tuple(combos), year, cutoff)
@@ -295,11 +313,11 @@ def main():
         "issues_sample": issues[:40],
         "top_provinces": dict(region_counts.most_common(10)),
         "known_gaps": [
-            "Chỉ có 1 năm điểm chuẩn (2025) và 1 phương thức (điểm thi THPT): chưa đủ cho mô hình xác suất trúng tuyển",
-            "Thiếu nhiều trường lớn: HUST, NEU, FTU Hà Nội, UEH, HCMUT, HCMUS, ĐHQG HN, HMU, UMP, ĐH Cần Thơ, TDTU...",
+            "Điểm chuẩn 2021–2024 có ở khoảng 230 trường nhưng không đủ mọi năm; 40 trường lấy từ thông báo chính thức, phần còn lại từ VietNamNet. Chỉ có phương thức điểm thi THPT",
+            "Chưa có ĐH Bách khoa TP.HCM (thang 100) và ĐH Giao thông Vận tải TP.HCM (thang 1200) vì không quy đổi được về thang 30; ĐH Kinh Bắc và ĐH Công nghệ Đông Á chưa có điểm chuẩn 2025-2026",
             "Học phí chỉ có ở một phần nhỏ chương trình và chưa rõ đơn vị (năm hay học kỳ)",
             "Chưa có tỷ lệ sinh viên có việc làm theo ngành/trường",
-            "Nguồn bảng điểm chuẩn chưa được đối chiếu với thông báo chính thức của trường",
+            "Phần lớn điểm chuẩn lấy từ báo chí, chưa đối chiếu từng dòng với thông báo của trường",
         ],
     }
 

@@ -58,3 +58,14 @@ test('câu băn khoăn ("nhà em kinh tế không dư dả") và tên ngành tr�
   assert.equal(r.majorCode, '7720301');
   assert.equal(r.school, null);
 });
+
+test('trường trùng tên địa danh hoặc tên ngành chỉ khớp khi có tên đầy đủ hoặc tên tắt', () => {
+  const school = (t) => knowledge.resolveFromText(t).school?.id || null;
+  assert.equal(school('Em ở Hải Phòng muốn học kế toán'), null);
+  assert.equal(school('em phân vân giữa tài chính và marketing'), null);
+  assert.equal(school('Nếu em chuyển sang kế toán thì sao'), null);
+  assert.equal(school('neu em chuyen sang ke toan thi sao'), null);
+  assert.equal(school('em muốn vào ĐH Hải Phòng ngành luật'), 'dai-hoc-hai-phong');
+  assert.equal(school('Em muốn học kế toán ở NEU'), 'dai-hoc-kinh-te-quoc-dan');
+  assert.equal(school('thi marketing UFM'), 'dai-hoc-tai-chinh-marketing');
+});

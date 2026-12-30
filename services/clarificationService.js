@@ -68,8 +68,8 @@ const DOMAINS = [
   }
 ];
 
-/** Cụm mở đầu ngành đích */
-const SWITCH_CUE = /\b(chuyen sang|chuyen qua|doi sang|doi qua|chuyen nganh sang)\b/;
+/** Cụm mở đầu ngành đích (đồng bộ với intentProfile.SWITCH_CUE: "nhảy qua", "muốn qua", "xoay sang"...) */
+const SWITCH_CUE = /\b(chuyen sang|chuyen qua|doi sang|doi qua|nhay sang|nhay qua|xoay sang|xoay qua|re sang|re qua|chuyen nganh sang|chuyen nganh qua|sang nganh|qua nganh|(muon|tinh|dinh|se|xin|co nen) (qua|sang))\b/;
 const TARGET_CUE = /\b(muon hoc|muon theo|theo hoc|thi vao|thi nganh|vao nganh|hoc nganh|xet tuyen|dang ky)\b/;
 /** Cụm chuyển ngành được ưu tiên: "Em học ngành A nhưng muốn chuyển sang B" -> đích là B */
 const findCue = (norm) => norm.match(SWITCH_CUE) || norm.match(TARGET_CUE);
@@ -89,9 +89,6 @@ const detectDomains = (input) => {
   }
   return { target: detectDomain(norm, decision), current: null };
 };
-
-/** Giai đoạn rõ ràng trong câu? (bộ dò của geminiService mặc định "đại học năm 1-2" khi không thấy gì) */
-const STAGE_SIGNAL = /\b(lop (10|11|12)|thpt|cap 3|on thi|thi dai hoc|xet tuyen|nguyen vong|sinh vien|nam (1|2|3|4|nhat|hai|ba|tu|cuoi)|dai cuong|tan sinh vien|thuc tap|ra truong|tot nghiep|di lam|nhan vien|chuyen nganh|chuyen sang|song bang|van bang 2|thac si|cao hoc|du hoc)\b/;
 
 const Q = (question, options) => ({ question, options });
 
@@ -114,76 +111,53 @@ const majorNames = (decision) => {
   return { current: majorPhrase(decision.slice(0, m.index)), target };
 };
 
-const incomeQuestion = () => Q('Mức thu nhập bạn kỳ vọng sau 2-3 năm đi làm?', [
-  'Dưới 10 triệu/tháng, ưu tiên ổn định', '10-15 triệu/tháng', '15-25 triệu/tháng', 'Trên 25 triệu/tháng, chấp nhận áp lực cao'
-]);
+const GROUPS = ['Kinh tế - Kinh doanh', 'Kỹ thuật - Công nghệ thông tin', 'Y - Dược - Sức khỏe', 'Xã hội - Ngôn ngữ - Luật - Sư phạm'];
 
-const branchQuestion = (domain, verb = 'hướng tới') => Q(`Trong nhóm ${domain.label}, bạn ${verb} hướng nào?`, [...domain.branches.slice(0, 3), 'Chưa rõ, muốn được gợi ý']);
+const STAGE_QUESTION = () => Q('Em đang ở giai đoạn nào?', ['Học sinh lớp 10-11', 'Học sinh lớp 12', 'Sinh viên đại học/cao đẳng', 'Đã đi làm, muốn đổi hướng']);
+const YEAR_QUESTION = () => Q('Em đang học năm mấy?', ['Năm 1', 'Năm 2', 'Năm 3', 'Năm 4 trở lên']);
 
 /**
- * @param {string} decision mô tả của người học
- * @param {object} student  kết quả extractHolisticStudentContext({decision})
+ * Câu hỏi làm rõ: TỐI ĐA 2 câu và CHỈ hỏi khi thông tin còn thiếu làm thay đổi kết quả.
+ * Thông tin bắt buộc lấy từ Intent Profile (intent.missing): giai đoạn học, năm học, ngành đích, viết tắt mơ hồ.
+ * Còn chỗ thì hỏi thêm 1 câu có giá trị cao nhất theo tình huống (cách chuyển ngành, điểm dự kiến...).
+ * Không thiếu gì thì trả về [] (không làm phiền người dùng); phần còn lại được nói rõ trong câu "hệ thống hiểu".
+ *
+ * @param {string} input   mô tả của người học
+ * @param {object} student kết quả extractHolisticStudentContext({decision}) (có student.intent)
+ * @param {object} opts    { expectedScore, programId } từ form
  * @returns {{question: string, options: string[]}[]}
  */
-const buildClarificationQuestions = (input, student = {}) => {
+const buildClarificationQuestions = (input, student = {}, opts = {}) => {
   const decision = String(input || '').normalize('NFC');
-  const norm = toAscii(decision);
-  const { target, current } = detectDomains(decision);
+  const intent = student.intent || require('./intentProfile').buildIntent({ decision, expectedScore: opts.expectedScore });
+  const { target } = detectDomains(decision);
   const names = majorNames(decision);
-  const targetName = names.target ? `ngành ${names.target}` : target ? target.label : 'ngành mới';
-  const currentName = names.current || (current ? current.label : '');
-  const wantsIncome = /\b(thu nhap|luong|kiem nhieu tien|giau)\b/.test(norm);
-  let stage = STAGE_SIGNAL.test(norm) ? student.stage : null;
-  // Sinh viên nói "chuyển sang/đổi sang ..." là chuyển ngành (bộ dò cũ chỉ bắt "chuyển sang ngành")
-  if (SWITCH_CUE.test(norm) && (!stage || ['DAI_HOC_DAI_CUONG', 'DAI_HOC_CHUYEN_NGANH_THUC_TAP'].includes(stage))) stage = 'CHUYEN_NGANH_SONG_BANG';
+  const targetName = intent.targetMajor ? `ngành ${intent.targetMajor.name}` : names.target ? `ngành ${names.target}` : 'ngành mới';
   const qs = [];
 
-  if (!stage) {
-    qs.push(Q('Bạn đang ở giai đoạn nào?', ['Học sinh lớp 10-11', 'Học sinh lớp 12', 'Sinh viên đại học/cao đẳng', 'Đã đi làm, muốn đổi hướng']));
-    if (target) qs.push(branchQuestion(target));
-    else qs.push(Q('Bạn đang cân nhắc nhóm ngành nào?', ['Kinh tế - Kinh doanh', 'Kỹ thuật - Công nghệ thông tin', 'Y - Dược - Sức khỏe', 'Xã hội - Ngôn ngữ - Luật - Sư phạm']));
-  } else if (stage === 'CHUYEN_NGANH_SONG_BANG') {
-    qs.push(Q('Bạn định chuyển ngành theo cách nào?', [
-      'Chuyển ngành ngay trong trường đang học', 'Thi hoặc xét tuyển lại vào trường khác', 'Học song ngành / văn bằng 2, vẫn giữ ngành hiện tại', 'Chưa rõ, muốn so sánh các cách'
-    ]));
-    qs.push(Q(`Lý do chính khiến bạn muốn chuyển sang ${targetName}?`, [
-      `Ngành hiện tại${currentName ? ` (${currentName})` : ''} không hợp sở thích hoặc năng lực`, 'Ngành mới dễ có việc hoặc thu nhập tốt hơn', 'Gia đình hoặc người thân định hướng', 'Kết quả học tập hiện tại đang gặp khó khăn'
-    ]));
-    qs.push(wantsIncome ? incomeQuestion()
-      : names.target ? Q(`Bạn đã chuẩn bị gì cho ${targetName}?`, ['Chưa tìm hiểu nhiều', 'Đã tự học hoặc làm thử việc liên quan', 'Đã hỏi phòng đào tạo về điều kiện chuyển ngành', 'Đã có kế hoạch học bù tín chỉ'])
-        : target ? branchQuestion(target, 'muốn theo') : Q('Bạn đang học năm mấy?', ['Năm 1', 'Năm 2', 'Năm 3', 'Năm 4 trở lên']));
-  } else if (stage === 'THPT_CHON_TO_HOP') {
-    qs.push(Q('Nhóm môn bạn học tốt nhất?', ['Toán - Lý - Hóa', 'Toán - Hóa - Sinh', 'Toán - Văn - Anh', 'Văn - Sử - Địa / GDKT&PL']));
-    qs.push(target ? branchQuestion(target) : Q('Bạn đang nghiêng về nhóm ngành nào?', ['Kinh tế - Kinh doanh', 'Kỹ thuật - Công nghệ thông tin', 'Y - Dược - Sức khỏe', 'Xã hội - Ngôn ngữ - Luật - Sư phạm']));
-    if (wantsIncome) qs.push(incomeQuestion());
-  } else if (stage === 'THPT_ON_THI_DAI_HOC') {
-    if (target) qs.push(branchQuestion(target));
-    qs.push(Q('Điểm thi tốt nghiệp THPT bạn dự kiến (tổng 3 môn)?', ['Trên 26 điểm', '23-26 điểm', '19-23 điểm', 'Dưới 19 điểm / chưa ước lượng được']));
-    qs.push(Q('Bạn ưu tiên học ở đâu?', ['Hà Nội', 'TP.HCM', 'Đà Nẵng / miền Trung', 'Gần nhà, chi phí thấp']));
-  } else if (['DAI_HOC_DAI_CUONG', 'DAI_HOC_CHUYEN_NGANH_THUC_TAP'].includes(stage)) {
-    qs.push(Q('Điều bạn đang băn khoăn nhất lúc này?', ['Kết quả học tập (GPA)', 'Chọn chuyên ngành hẹp / hướng đi sau này', 'Thực tập và xin việc sau khi ra trường', 'Tài chính, đi làm thêm']));
-    qs.push(Q('Kết quả học tập hiện tại (GPA hệ 4)?', ['Từ 3,2 trở lên', '2,5 - 3,2', 'Dưới 2,5', 'Chưa có điểm / năm nhất']));
-    qs.push(wantsIncome ? incomeQuestion() : target ? branchQuestion(target, 'muốn đi sâu') : Q('Sau khi ra trường bạn muốn?', ['Đi làm ngay đúng ngành', 'Học tiếp thạc sĩ / du học', 'Làm trái ngành có thu nhập tốt', 'Khởi nghiệp / làm tự do']));
-  } else if (stage === 'CHUYEN_NGANH_DI_LAM') {
-    qs.push(Q('Bạn đã đi làm được bao lâu?', ['Dưới 1 năm', '1-3 năm', 'Trên 3 năm']));
-    qs.push(Q('Bạn định chuyển hướng bằng cách nào?', ['Tự học / khóa ngắn hạn, vừa học vừa làm', 'Học văn bằng 2 hoặc liên thông', 'Nghỉ việc để học toàn thời gian', 'Chưa rõ, muốn so sánh']));
-    qs.push(wantsIncome ? incomeQuestion() : target ? branchQuestion(target, 'muốn theo') : incomeQuestion());
-  } else if (stage === 'DU_HOC_QUOC_TE') {
-    qs.push(Q('Bạn dự định du học ở bậc nào?', ['Đại học', 'Thạc sĩ', 'Chương trình liên kết / chuyển tiếp']));
-    qs.push(Q('Nguồn tài chính dự kiến?', ['Gia đình chi trả toàn bộ', 'Cần học bổng một phần', 'Cần học bổng toàn phần / vừa học vừa làm']));
-    qs.push(Q('Trình độ ngoại ngữ hiện tại?', ['IELTS 6.5 trở lên (hoặc tương đương)', 'IELTS 5.5 - 6.0', 'Chưa có chứng chỉ']));
-  } else if (stage === 'THAC_SI_NGHIEN_CUU') {
-    qs.push(Q('Mục tiêu chính khi học sau đại học?', ['Nghiên cứu / giảng dạy đại học', 'Thăng tiến trong công việc hiện tại', 'Chuyển sang ngành khác']));
-    qs.push(Q('Bạn định học theo hình thức nào?', ['Toàn thời gian trong nước', 'Vừa học vừa làm', 'Du học có học bổng']));
-  } else if (stage === 'KHOI_NGHIEP_FREELANCE') {
-    qs.push(Q('Bạn đang ở bước nào?', ['Mới có ý tưởng', 'Đã làm thử, có vài khách hàng', 'Đã có thu nhập đều từ việc này']));
-    qs.push(Q('Vốn và nguồn lực hiện có?', ['Gần như chưa có vốn', 'Có ít vốn tự tích lũy', 'Có gia đình hoặc nhà đầu tư hỗ trợ']));
-    if (wantsIncome) qs.push(incomeQuestion());
-  } else {
-    if (target) qs.push(branchQuestion(target));
-    qs.push(Q('Mục tiêu quan trọng nhất với quyết định này?', ['Học đúng sở thích và năng lực', 'Ra trường dễ có việc', 'Thu nhập cao', 'Giảm áp lực tài chính cho gia đình']));
+  // 1. Thông tin bắt buộc còn thiếu
+  for (const m of intent.missing) {
+    if (m.field === 'stage') qs.push(STAGE_QUESTION());
+    else if (m.field === 'study_year') qs.push(YEAR_QUESTION());
+    else if (m.field === 'target_major' && m.ambiguous) qs.push(Q(`"${m.ambiguous}" trong mô tả của em là ngành nào?`, [...m.options, 'Ngành khác'].slice(0, 4)));
+    else if (m.field === 'target_major' && !opts.programId) {
+      qs.push(Q(m.mode === 'choose' ? 'Em đang nghiêng về nhóm ngành nào?' : 'Em muốn chuyển sang nhóm ngành nào?', target ? [...target.branches.slice(0, 3), 'Nhóm ngành khác'] : GROUPS));
+    }
   }
-  return qs.slice(0, 3);
+
+  // 2. Một câu có giá trị cao theo tình huống (chỉ khi còn chỗ và khi câu trả lời thay đổi kết quả)
+  if (qs.length < 2) {
+    if (intent.questionType === 'switch' && intent.targetMajor) {
+      qs.push(Q(`Em định chuyển sang ${targetName} theo cách nào?`, [
+        'Chuyển ngành ngay trong trường đang học', 'Thi hoặc xét tuyển lại vào trường khác', 'Học song ngành / văn bằng 2, vẫn giữ ngành hiện tại', 'Chưa rõ, muốn so sánh các cách'
+      ]));
+    } else if (intent.questionType === 'career_change' && intent.targetMajor) {
+      qs.push(Q('Em định chuyển hướng bằng cách nào?', ['Tự học / khóa ngắn hạn, vừa học vừa làm', 'Học văn bằng 2 hoặc liên thông', 'Nghỉ việc để học toàn thời gian', 'Chưa rõ, muốn so sánh']));
+    } else if (intent.stage === 'THPT_ON_THI_DAI_HOC' && intent.stageKnown && !intent.hasScore && intent.targetMajor) {
+      qs.push(Q('Điểm thi tốt nghiệp THPT em dự kiến (tổng 3 môn)?', ['Trên 26 điểm', '23-26 điểm', '19-23 điểm', 'Dưới 19 điểm / chưa ước lượng được']));
+    }
+  }
+  return qs.slice(0, 2);
 };
 
-module.exports = { buildClarificationQuestions, majorNames, detectDomains, detectDomain, toAscii, DOMAINS };
+module.exports = { buildClarificationQuestions, STAGE_QUESTION, majorNames, detectDomains, detectDomain, toAscii, DOMAINS };

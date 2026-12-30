@@ -33,7 +33,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT_DIR = os.path.join(ROOT, "data_sources", "cutoffs")
 CACHE = os.path.join(OUT_DIR, "_cache", "vnexpress")
 BASE = "https://diemthi.vnexpress.net"
-UA = "FutureTraceResearchBot/1.0 (do an tot nghiep FutureTrace; lien he nhathoang01012004@gmail.com)"
+UA = "AcademicResearchBot/1.0"
 YEARS = [2025, 2026]
 _last = [0.0]
 

@@ -44,12 +44,17 @@ const MAJOR_KEYWORDS = {
   'nha hang': '7810202', 'xay dung': '7580201', 'kien truc': '7580101', 'noi that': '7580108',
   'co khi': '7510201', 'o to': '7510205', 'dien tu': '7520207', 'dien': '7510301', 'tu dong hoa': '7520216',
   'cong nghe thuc pham': '7540101', 'tam ly': '7310401', 'truyen thong': '7320104', 'quan he cong chung': '7320108',
-  'kinh te': '7310101', 'moi truong': '7850101',
+  'kinh te': '7310101', 'moi truong': '7850101', 'kinh te quoc te': '7310106', 'he thong thong tin': '7480104',
+  'dien tu vien thong': '7520207', 'thiet ke do hoa': '7210403', 'quan tri khach san': '7810201',
+  'quan tri van phong': '7340406', 'bao chi': '7320101',
   'su pham toan': '7140209', 'su pham ngu van': '7140217', 'su pham van': '7140217', 'su pham tieng anh': '7140231',
   'giao duc tieu hoc': '7140202', 'giao duc mam non': '7140201', 'su pham tin': '7140210'
 };
 
 const SCHOOL_STOPWORDS = new Set(['dai', 'hoc', 'truong', 'vien', 'tp', 'thanh', 'pho', 'quoc', 'gia', 'dan', 'lap', 'tu', 'thuc', 'cong']);
+
+// "NEU" bỏ dấu và viết thường thì trùng với "nếu", nên chỉ nhận khi viết hoa trong câu có chữ thường
+const expandNeu = (text) => (/\p{Ll}/u.test(text || '') ? text.replace(/(?<!\p{L})NEU(?!\p{L})/gu, 'Đại học Kinh tế Quốc dân') : text);
 
 class KnowledgeService {
   constructor() {
@@ -135,10 +140,86 @@ class KnowledgeService {
   }
 
   /**
+   * Mọi lần nhắc tên ngành trong câu ĐÃ CHUẨN HÓA (intentProfile.normalize: có khoảng trắng hai đầu).
+   * Nguồn: từ điển cách gọi thông dụng + tên ngành trong danh mục. Dùng chung cho Intent Profile.
+   * @returns {{phrase:string, code:string, pos:number}[]}
+   */
+  findMajorMentions(norm) {
+    const out = [];
+    const scan = (phrase, code) => {
+      let from = 0;
+      for (;;) {
+        const pos = norm.indexOf(` ${phrase} `, from);
+        if (pos < 0) break;
+        out.push({ phrase, code, pos: pos + 1 });
+        from = pos + phrase.length + 1;
+      }
+    };
+    for (const [kw, code] of Object.entries(MAJOR_KEYWORDS)) scan(kw, code);
+    for (const [name, code] of this.majorNames) scan(name, code);
+    // Cùng vị trí, cùng cụm: giữ một bản (ưu tiên từ điển thông dụng vì mã đã chuẩn hóa)
+    const seen = new Set();
+    return out.filter(m => {
+      const k = `${m.pos}:${m.phrase}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }
+
+  /** Tên ngành để hiển thị cho người dùng (theo danh mục, bỏ ghi chú trong ngoặc) */
+  majorDisplayName(code, phrase = '') {
+    if (!this.majorNameByCode) {
+      // Tên phổ biến nhất của mỗi mã ngành; bỏ tên viết tắt / tên chuyên ngành hẹp ("KT xây dựng – c.ngành ...")
+      const counts = new Map();
+      for (const p of this.programs) {
+        if (!p.major_code) continue;
+        const name = p.major_name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!counts.has(p.major_code)) counts.set(p.major_code, new Map());
+        const m = counts.get(p.major_code);
+        m.set(name, (m.get(name) || 0) + 1);
+      }
+      const penalty = (n) => (/\b(CN|KT|QT|c\.ngành|chuyên ngành)\b|[–-]|\./.test(n) ? 1 : 0);
+      this.majorNameByCode = new Map([...counts].map(([code, m]) => [code,
+        [...m].sort((a, b) => penalty(a[0]) - penalty(b[0]) || b[1] - a[1] || a[0].length - b[0].length)[0][0]]));
+    }
+    // Người dùng gõ đúng một tên ngành trong danh mục ("luật kinh tế"): hiển thị đúng tên đó
+    if (phrase && this.majorNames.get(phrase) === code) {
+      const exact = this.programs.find(p => p.major_code === code && normText(p.major_name.replace(/\(.*?\)/g, '')) === phrase);
+      if (exact) return exact.major_name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    }
+    const fromCatalog = this.majorNameByCode.get(code);
+    // Cách gọi chung ("kinh te", "it") hiển thị theo tên chuẩn của mã ngành; không có trong danh mục thì viết hoa chữ đầu
+    if (fromCatalog) return fromCatalog;
+    return phrase ? phrase.replace(/\b\p{L}/gu, c => c.toUpperCase()) : '';
+  }
+
+  /**
+   * Suy ra chương trình theo Intent Profile: ngành = ngành ĐÍCH (không phải ngành đang học),
+   * trường = trường được nhắc trong câu (nếu có) và có dạy ngành đích.
+   */
+  resolveForIntent(text, intent) {
+    text = expandNeu(text);
+    const target = intent?.targetMajor;
+    if (!target?.code) return this.resolveFromText(text);
+    const norm = ` ${normText(text)} `;
+    const school = this.matchSchool(norm.split(` ${target.phrase} `).join(' '));
+    let program = null;
+    if (school) {
+      const pool = this.programsBySchool.get(school.id) || [];
+      program = pool.filter(p => p.major_code === target.code)
+        .sort((a, b) => (/\(/.test(a.major_name) - /\(/.test(b.major_name)) || b.cutoff - a.cutoff)[0] || null;
+    }
+    const occupation = program?.occupation || this.crosswalkLookup(target.code);
+    return { school: program ? school : null, program, occupation, majorCode: target.code };
+  }
+
+  /**
    * Suy ra chương trình (trường + ngành) từ câu mô tả tự do khi người dùng chưa chọn từ autocomplete.
    * Ưu tiên khớp trường qua tên/viết tắt, sau đó chọn ngành khớp nhất trong trường đó.
    */
   resolveFromText(text) {
+    text = expandNeu(text);
     if (!text) return { school: null, program: null, occupation: null, majorCode: null };
     const norm = ` ${normText(text)} `;
     // Câu nói về hoàn cảnh/băn khoăn ("Nhà em kinh tế không dư dả") không chứa tên trường: bỏ khi khớp trường
@@ -214,7 +295,7 @@ class KnowledgeService {
     return null;
   }
 
-  /** Khớp trường trong câu đã chuẩn hóa: alias nguyên cụm, hoặc phủ >= 75% (tối thiểu 2) từ đặc trưng */
+  /** Khớp trường trong câu đã chuẩn hóa: alias nguyên cụm, hoặc phủ >= 75% (tối thiểu 2) từ đặc trưng (trừ trường phrase_only) */
   matchSchool(normText_) {
     const words = new Set(normText_.trim().split(' '));
     let school = null;
@@ -225,7 +306,7 @@ class KnowledgeService {
         const a = normText(alias);
         if (a.length >= 3 && normText_.includes(` ${a} `)) score = Math.max(score, 100 + a.length);
       }
-      if (!score) {
+      if (!score && !s.phrase_only) {
         const distinctive = normText(s.name).split(' ').filter(w => w.length > 1 && !SCHOOL_STOPWORDS.has(w));
         const hit = distinctive.filter(w => words.has(w)).length;
         if (hit >= 2 && hit / distinctive.length >= 0.75) score = hit * 10 + hit / distinctive.length;
@@ -277,16 +358,28 @@ class KnowledgeService {
       facts.push({ id: `F${facts.length + 1}`, label, value, unit, ...extra });
     };
 
-    const resolved = ctx.programId && this.programById.has(ctx.programId)
-      ? { program: this.programById.get(ctx.programId), school: this.schoolById.get(this.programById.get(ctx.programId).school_id) }
-      : this.resolveFromText(ctx.decisionText);
+    // Intent Profile (services/intentProfile.js): ngành ĐÍCH, ngành hiện tại, có cần dữ liệu tuyển sinh hay không
+    const intent = ctx.intent || require('./intentProfile').buildIntent({ decision: ctx.decisionText, expectedScore: ctx.expectedScore });
+    const switchingWithoutTarget = ['switch', 'career_change'].includes(intent.questionType) && !intent.targetMajor;
+    let resolved;
+    if (ctx.programId && this.programById.has(ctx.programId)) {
+      resolved = { program: this.programById.get(ctx.programId), school: this.schoolById.get(this.programById.get(ctx.programId).school_id) };
+    } else if (intent.targetMajor) {
+      resolved = this.resolveForIntent(ctx.decisionText || '', intent);
+    } else if (switchingWithoutTarget) {
+      // Muốn chuyển nhưng chưa rõ sang ngành nào: không lấy số liệu ngành đang học làm như ngành đích
+      resolved = { program: null, school: null, occupation: null, majorCode: null };
+    } else {
+      resolved = this.resolveFromText(ctx.decisionText);
+    }
     const program = resolved.program;
     const school = resolved.school || (program && this.schoolById.get(program.school_id));
     const occupation = program?.occupation || resolved.occupation || null;
 
-    const stageCtx = String(ctx.stage || '');
-    const hasExpectedScore = Number.isFinite(Number(ctx.expectedScore)) && ctx.expectedScore !== undefined && ctx.expectedScore !== null && ctx.expectedScore !== '';
-    const needsAdmissionCutoff = !stageCtx || /^THPT/.test(stageCtx) || hasExpectedScore || /\b(diem chuan|xet tuyen|thi lai|nguyen vong|thi dai hoc)\b/i.test(normText(ctx.decisionText || ''));
+    const stageCtx = String(ctx.stage || intent.stage || '');
+    // Điểm chuẩn / xác suất đỗ chỉ dành cho người đang hoặc sắp xét tuyển (THPT, có nhập điểm, hỏi về xét tuyển).
+    // Sinh viên năm 3 muốn chuyển ngành không nhận điểm chuẩn thi đại học (gốc lỗi "với điểm thi 27 của em").
+    const needsAdmissionCutoff = intent.needsAdmissionData || /^THPT/.test(stageCtx);
     const needsTuition = !/^(CHUYEN_NGANH_DI_LAM|KHOI_NGHIEP)/.test(stageCtx);
     if (program && needsAdmissionCutoff) {
       add(`Điểm chuẩn ${program.year} ngành ${program.major_name} - ${school?.name} (phương thức ${program.method}, tổ hợp ${program.subject_groups.join(', ') || 'n/a'})`,
@@ -300,9 +393,9 @@ class KnowledgeService {
         ? admitModelService.probability(program, ctx.expectedScore)
         : null;
       if (admit) {
-        const modelSource = { publisher: `Mô hình FT-Admit (${admit.calibrated ? `hiệu chỉnh bằng backtest, ${admit.yearsOfHistory} năm dữ liệu` : admit.sigmaLearned ? `độ biến động học từ ${admit.seriesUsed} chương trình qua 2 năm, chưa kiểm chứng ngoài mẫu` : 'ước lượng sơ bộ, chưa đủ dữ liệu nhiều năm để hiệu chỉnh'})`, tier: 'model' };
-        add(`Điểm chuẩn dự báo năm ${admit.targetYear} của chương trình này (trung tâm, độ lệch chuẩn ±${admit.sigma})`,
-          admit.mu, 'điểm/30', { range: [Math.round((admit.mu - admit.sigma) * 100) / 100, Math.round((admit.mu + admit.sigma) * 100) / 100], source: modelSource, kind: 'cutoff_forecast' });
+        const modelSource = { publisher: `Mô hình FT-Admit (học từ biến động điểm chuẩn của ${admit.seriesUsed} chương trình, đã kiểm định chéo theo trường; chỉ để tham khảo)`, tier: 'model' };
+        add(`Điểm chuẩn dự báo năm ${admit.targetYear} của chương trình này (tâm là điểm chuẩn ${admit.lastYear}, khoảng 80%)`,
+          admit.lastCutoff, 'điểm/30', { range: [admit.low, admit.high], source: modelSource, kind: 'cutoff_forecast' });
         add(`Xác suất trúng tuyển ước tính với điểm dự kiến ${admit.score}`, admit.probability, '%', { source: modelSource, kind: 'admission_probability', calibrated: admit.calibrated });
       }
     }
@@ -336,6 +429,28 @@ class KnowledgeService {
       add(`Lương rao tuyển mọi cấp độ ${refLabel} (trung vị, khoảng P25-P75, n=${a.n})`,
         a.p50, 'triệu/tháng', { range: [a.p25, a.p75], source: src, kind: 'salary_all' });
       add(`Số tin tuyển dụng ${refLabel} giai đoạn ${src.years?.join('-')}`, market.postings, 'tin', { source: src, kind: 'demand' });
+    }
+
+    // So sánh với ngành HIỆN TẠI khi người dùng muốn chuyển / đang phân vân (ở lại hay chuyển)
+    const compareWith = intent.currentMajor && intent.currentMajor.code !== (program?.major_code || resolved.majorCode)
+      ? intent.currentMajor
+      : (intent.questionType === 'compare' ? intent.alternatives?.[0] : null);
+    if (compareWith && ['switch', 'career_change', 'compare'].includes(intent.questionType)) {
+      const occ = this.crosswalkLookup(compareWith.code);
+      const cm = this.marketForIndustry(occ?.industry);
+      if (cm && cm.segment !== market?.segment) {
+        const role = intent.questionType === 'compare' ? 'lựa chọn còn lại' : 'ngành hiện tại';
+        const src = { publisher: 'Tin tuyển dụng tổng hợp', tier: this.marketFacts.source?.tier, years: this.marketFacts.source?.years };
+        const lbl = `${role} của người dùng (${compareWith.name}, nhóm nghề "${cm.segment}")`;
+        if (cm.salary_million_fresher_graduate) {
+          const s = cm.salary_million_fresher_graduate;
+          add(`Lương rao tuyển cho người mới tốt nghiệp CĐ/ĐH - ${lbl} (trung vị, khoảng P25-P75, n=${s.n})`,
+            s.p50, 'triệu/tháng', { range: [s.p25, s.p75], source: src, kind: 'compare_salary_fresher', compareRole: role });
+        }
+        add(`Lương rao tuyển mọi cấp độ - ${lbl} (trung vị, khoảng P25-P75, n=${cm.salary_million_all.n})`,
+          cm.salary_million_all.p50, 'triệu/tháng', { range: [cm.salary_million_all.p25, cm.salary_million_all.p75], source: src, kind: 'compare_salary_all', compareRole: role });
+        add(`Số tin tuyển dụng - ${lbl} giai đoạn ${src.years?.join('-')}`, cm.postings, 'tin', { source: src, kind: 'compare_demand', compareRole: role });
+      }
     }
 
     if (market && String(program?.major_code || resolved.majorCode || '').startsWith('714')) {
@@ -394,7 +509,8 @@ class KnowledgeService {
       facts,
       program: program && needsTuition ? this.describeProgram(program) : null,
       school: school ? { id: school.id, name: school.name, province: school.province } : null,
-      occupation
+      occupation,
+      intent
     };
   }
 
